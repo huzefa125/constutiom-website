@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Phudu, Urbanist } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
@@ -80,6 +81,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${phudu.variable} ${urbanist.variable} scroll-smooth antialiased`}
     >
+      <GoogleTagManager gtmId="GTM-PH2GLK6T" />
       <body suppressHydrationWarning className="min-h-screen flex flex-col bg-[#F7C290] text-[#242424]">
         <JsonLd data={[ORGANIZATION_SCHEMA, WEBSITE_SCHEMA]} />
         <Navbar />

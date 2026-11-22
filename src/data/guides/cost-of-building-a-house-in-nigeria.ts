@@ -8,20 +8,33 @@ export const COST_GUIDE: GuideItem = {
   slug: "cost-of-building-a-house-in-nigeria",
   short: "Cost of Building a House",
   title: "Cost of Building a House in Nigeria (2026)",
-  seoTitle: "Cost of Building a House in Nigeria (2026)",
+  seoTitle: "Cost of Building a House in Nigeria: 2026 Prices",
   seoDescription:
-    "What it costs to build a house in Nigeria in 2026: published price ranges, cost per square metre, where the money goes, and a worked example with earth bricks.",
+    "2-bedroom: ₦20–40m. 3-bedroom: ₦11–60m. Cost per m², cement prices and a full budget breakdown for 2026, with sources. Land not included.",
   heroLines: ["COST OF BUILDING", "A HOUSE IN NIGERIA"],
   heroText:
     "Published 2026 price ranges, cost per square metre, where the money goes, and a worked example of what earth bricks can save.",
   image: "/images/service-photos/structural-design-hero.webp",
   imageAlt: "Two engineers in high-visibility vests reviewing a building drawing together",
   published: "2026-11-08",
-  updated: "2026-11-08",
+  updated: "2026-11-22",
   blocks: [
     {
       type: "p",
       text: "Ask five people what a house costs in Nigeria and you will hear five different numbers. They are not all wrong. Materials, finishes, location and the year all move the total, and prices in 2026 have moved quickly. This guide collects the published figures in one place, shows where they come from, and explains why they disagree.",
+    },
+    {
+      type: "table",
+      caption: "2026 at a glance: what it costs to build a house in Nigeria, excluding land",
+      headers: ["What you are building", "Published range", "Source and date"],
+      rows: [
+        ["Two-bedroom house, about 80–120 m²", "₦20 million – ₦40 million", "Legit.ng, August 2026"],
+        ["Three-bedroom house, Lagos", "₦11–17 million economy, ₦16–28 million mid-market, ₦29–60 million and above premium", "Ownkey, June 2026"],
+        ["Four-bedroom bungalow", "₦35 million – ₦70 million", "Dutum Group, June 2025 (before the 2026 cement rise)"],
+        ["Cost per square metre, standard finish", "₦95,000 – ₦140,000", "Ownkey, July 2026 (Lagos)"],
+        ["Cement, 50kg bag", "₦9,000 – ₦13,000", "Ownkey and Legit.ng, 2026"],
+      ],
+      foot: "Estimates, not quotes. The detail behind each figure is below.",
     },
     {
       type: "p",
@@ -137,7 +150,11 @@ export const COST_GUIDE: GuideItem = {
         ["Construction cost change", "Up 20%, December 2025 to May 2026, averaged across six African markets", "Fortren & Company report, via Nairametrics, 1 June 2026"],
         ["Steel rod prices, 10–16mm", "Up by as much as 210%, 2023 to 2025", "Nairametrics, 21 October 2025"],
       ],
-      foot: "The sources reviewed give no reliable, dated 2026 price for a 6-inch sandcrete block, and the 9-inch block prices ranged from ₦120–200 to several hundred naira. Ask your supplier for a current quote.",
+      foot: "For current 6-inch and 9-inch block prices by city, see our guide to the price of blocks in Nigeria (link below). Ask your supplier for a current quote.",
+    },
+    {
+      type: "p",
+      text: "Blocks are the material people ask about most. In 2026 a 9-inch hollow sandcrete block costs roughly ₦650 to ₦1,400 depending on city and supplier, and a 6-inch block roughly ₦450 to ₦1,000. Our guide to the [price of blocks in Nigeria](/guides/price-of-blocks-in-nigeria) lists the dated figures, explains how many blocks a house needs, and shows what a square metre of wall costs.",
     },
     {
       type: "p",
@@ -325,6 +342,11 @@ export const COST_GUIDE: GuideItem = {
     },
   ],
   related: [
+    {
+      href: "/guides/price-of-blocks-in-nigeria",
+      title: "Price of blocks in Nigeria (2026)",
+      text: "Current 6-inch and 9-inch block prices by city, with sources.",
+    },
     {
       href: "/guides/compressed-earth-bricks-vs-sandcrete-vs-burnt-bricks",
       title: "Earth bricks vs sandcrete vs burnt bricks",
