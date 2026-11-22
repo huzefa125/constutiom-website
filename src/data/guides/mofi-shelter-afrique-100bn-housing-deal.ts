@@ -9,9 +9,9 @@ export const MOFI_DEAL_GUIDE: GuideItem = {
   slug: "mofi-shelter-afrique-100bn-housing-deal",
   short: "MOFI & Shelter Afrique ₦100bn Deal",
   title: "Housing: MOFI & Shelter Afrique Sign ₦100bn Deal — What It Means for Affordable Housing in Nigeria",
-  seoTitle: "Housing: MOFI & Shelter Afrique ₦100bn Deal | Nigeria Housing Finance",
+  seoTitle: "MOFI & Shelter Afrique ₦100bn Housing Deal Explained",
   seoDescription:
-    "An in-depth analysis of the ₦100bn partnership between MOFI and Shelter Afrique Development Bank, and how it can fund low cost housing and homes under 20 million naira.",
+    "What the ₦100bn MOFI and Shelter Afrique partnership means for housing finance in Nigeria, and how it could fund low-cost homes under ₦20 million.",
   heroLines: ["MOFI & SHELTER AFRIQUE", "₦100BN HOUSING DEAL"],
   heroText:
     "What the ₦100 billion partnership between Ministry of Finance Incorporated and Shelter Afrique means for housing finance, developer off-take, and delivering homes under 20 million naira in Nigeria.",
@@ -254,9 +254,9 @@ export const MOFI_DEAL_GUIDE: GuideItem = {
       text: "Our complete guide to bringing down the total cost of quality home building in Nigeria.",
     },
     {
-      href: "/services/real-estate-development",
-      title: "Real Estate Development Services",
-      text: "How Ipile partners with institutional off-takers and developers to build sustainable estates.",
+      href: "/services/construction",
+      title: "Construction Services",
+      text: "Homes, estates and institutional buildings delivered in Compressed Earth Brick by one accountable team.",
     },
   ],
 };

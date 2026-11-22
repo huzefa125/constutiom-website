@@ -11,7 +11,7 @@ export const BUILD_GUIDE: GuideItem = {
   seoTitle: "How to Build with Interlocking Earth Bricks",
   seoDescription:
     "A step-by-step guide to building with interlocking earth bricks: soil tests, cement dose, curing, foundation, laying, ring beam, services, roof and finishing.",
-  heroLines: ["BUILD WITH", "INTERLOCKING BRICKS"],
+  heroLines: ["HOW TO BUILD WITH", "INTERLOCKING EARTH BRICKS"],
   heroText:
     "Eleven steps from soil test to finished wall, with the points where published sources disagree, and where you need an engineer.",
   image: "/images/service-photos/ceb-press.webp",

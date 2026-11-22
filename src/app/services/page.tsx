@@ -16,7 +16,7 @@ import { breadcrumbSchema, itemListSchema, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Construction & Building Services in Nigeria",
   description:
-    "An African construction company delivering low cost construction in Nigeria: low cost housing, homes under 20 million naira, structural design, maintenance, and materials supply.",
+    "Low-cost construction in Nigeria: homes and estates in Compressed Earth Brick, structural design, building maintenance, facility management and materials supply.",
   path: "/services",
   image: "/images/service-photos/services-hero.webp",
   keywords: [

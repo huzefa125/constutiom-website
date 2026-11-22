@@ -11,7 +11,7 @@ export const BRICKS_GUIDE: GuideItem = {
   seoTitle: "Earth Bricks vs Sandcrete vs Burnt Bricks",
   seoDescription:
     "Compare compressed earth bricks, sandcrete blocks and burnt clay bricks in Nigeria on strength, cost, build time and thermal performance, with sources.",
-  heroLines: ["EARTH BRICKS VS", "SANDCRETE VS BURNT"],
+  heroLines: ["COMPRESSED EARTH BRICKS VS", "SANDCRETE VS BURNT BRICKS"],
   heroText:
     "A sourced comparison of strength, cost, build time and thermal performance, including what the evidence does not yet show.",
   image: "/images/service-photos/general-contracts-procurement-1.webp",

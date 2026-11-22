@@ -9,7 +9,7 @@ export const OLUWOLE_AFRICA_HOUSING_GUIDE: GuideItem = {
   slug: "making-affordable-housing-possible-in-africa",
   short: "Affordable Housing in Africa",
   title: "How Rear Admiral James Oluwole Plans to Make Affordable Housing Possible in Africa",
-  seoTitle: "How Rear Admiral James Oluwole Plans Affordable Housing in Africa",
+  seoTitle: "James Oluwole on Affordable Housing in Africa",
   seoDescription:
     "How founder Rear Admiral James Oluwole (Rtd) uses Compressed Earth Bricks and simple design to drive low cost construction in Nigeria and across Africa.",
   heroLines: ["MAKING AFFORDABLE HOUSING", "POSSIBLE IN AFRICA"],

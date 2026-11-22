@@ -11,7 +11,7 @@ export const BUDGET_GUIDE: GuideItem = {
   seoTitle: "Build a House Under ₦20 Million in Nigeria (2026)",
   seoDescription:
     "Yes, but only with a small, simple plan and basic finishes. What ₦10m, ₦15m and ₦20m can build in 2026, what to cut, and how to phase it, with sources.",
-  heroLines: ["A HOUSE UNDER", "₦20 MILLION?"],
+  heroLines: ["BUILD A HOUSE UNDER", "₦20 MILLION IN NIGERIA"],
   heroText:
     "What ₦10 million, ₦15 million and ₦20 million can realistically build in Nigeria in 2026, where the money goes, and how to stay inside the budget.",
   image: "/images/service-photos/construction-3.webp",

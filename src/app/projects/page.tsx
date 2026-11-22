@@ -11,7 +11,7 @@ import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
 export const metadata: Metadata = pageMetadata({
   title: "Our Construction Projects Across Nigeria",
   description:
-    "An African construction company pioneering low cost construction in Nigeria. Explore defense quarters, campuses and low cost housing, including residential developments and houses under 20 million naira.",
+    "Navy barracks at Kuje and Atimbo, a Navy school at Akpabuyo, RCCG buildings and housing estates, all built in Compressed Earth Brick across Nigeria.",
   path: "/projects",
   image: "/images/projects/navy-barracks-atimbo/navy-barracks-atimbo-01.webp",
   keywords: [
