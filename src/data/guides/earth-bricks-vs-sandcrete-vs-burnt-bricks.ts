@@ -18,6 +18,7 @@ export const BRICKS_GUIDE: GuideItem = {
   imageAlt: "Compressed Earth Bricks laid out and curing under plastic sheeting on an Ipile site",
   published: "2026-11-08",
   updated: "2026-11-08",
+  reviewedBy: { name: "Engr. Olaniyan Oluwaseun Wole", credential: "Lead Civil Engineer, COREN Reg. 42,512" },
   blocks: [
     {
       type: "p",

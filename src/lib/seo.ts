@@ -183,7 +183,15 @@ export function articleSchema(article: { headline: string; description: string; 
     publisher: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "en-NG",
     ...(article.reviewedBy
-      ? { reviewedBy: { "@type": "Person", name: article.reviewedBy.name, jobTitle: article.reviewedBy.credential, worksFor: { "@id": `${SITE_URL}/#organization` } } }
+      ? {
+          reviewedBy: {
+            "@type": "Person",
+            name: article.reviewedBy.name,
+            jobTitle: article.reviewedBy.credential,
+            url: `${SITE_URL}/about#engr-seun`,
+            worksFor: { "@id": `${SITE_URL}/#organization` },
+          },
+        }
       : {}),
   };
 }

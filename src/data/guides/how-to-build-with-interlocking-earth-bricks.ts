@@ -18,6 +18,7 @@ export const BUILD_GUIDE: GuideItem = {
   imageAlt: "Ipile crew pressing Compressed Earth Bricks on a manual block press",
   published: "2026-11-08",
   updated: "2026-11-08",
+  reviewedBy: { name: "Engr. Olaniyan Oluwaseun Wole", credential: "Lead Civil Engineer, COREN Reg. 42,512" },
   blocks: [
     {
       type: "p",

@@ -56,6 +56,8 @@ Every question below is a visible heading with a 40-60 word answer directly unde
 | How much does it cost per square metre? | same guide |
 | How much can earth bricks save on a house? | same guide, with a worked example |
 | What is the cheapest way to build a house in Nigeria? | same guide, FAQ |
+| What is the price of blocks in Nigeria? How many blocks per square metre? | `/guides/price-of-blocks-in-nigeria` |
+| Can you build a house for under ₦20 million / with ₦10 million? | `/guides/build-a-house-under-20-million-naira-nigeria` |
 | Which is better: earth bricks, sandcrete blocks or burnt bricks? | `/guides/compressed-earth-bricks-vs-sandcrete-vs-burnt-bricks` |
 | How strong are earth bricks compared with sandcrete? | same guide |
 | What are the steps to build with interlocking earth bricks? | `/guides/how-to-build-with-interlocking-earth-bricks` |

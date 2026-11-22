@@ -48,7 +48,7 @@ export function AboutTeam() {
         {/* Team Grid: 3 Executive Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
           {TEAM_MEMBERS.map((member) => (
-            <div key={member.id} className="flex flex-col items-start group">
+            <div key={member.id} id={member.id} className="flex scroll-mt-28 flex-col items-start group">
               {/* Member Portrait Card */}
               <div className="relative w-full aspect-[1/1.1] rounded-[16px] md:rounded-[20px] overflow-hidden bg-black/5 shadow-lg border border-black/10">
                 <Image

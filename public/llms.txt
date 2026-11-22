@@ -17,12 +17,26 @@ Website: https://www.ipileearth.com.ng
 - [Affordable housing in Nigeria](https://www.ipileearth.com.ng/affordable-housing-nigeria): how we make low-cost homes, what goes into them, and what we have delivered
 - [Compressed Earth Bricks](https://www.ipileearth.com.ng/compressed-earth-bricks): how CEB are made, their benefits and where they have been used
 - [Cost of building a house in Nigeria (2026)](https://www.ipileearth.com.ng/guides/cost-of-building-a-house-in-nigeria): published price ranges, cost per square metre and a worked example
+- [Price of blocks in Nigeria (2026)](https://www.ipileearth.com.ng/guides/price-of-blocks-in-nigeria): dated 6-inch and 9-inch block prices by city, blocks per square metre, cost of a block wall
+- [Can you build a house for under ₦20 million in Nigeria? (2026)](https://www.ipileearth.com.ng/guides/build-a-house-under-20-million-naira-nigeria): what ₦10m, ₦15m and ₦20m can realistically build, and how to phase it
 - [Compressed earth bricks vs sandcrete vs burnt bricks](https://www.ipileearth.com.ng/guides/compressed-earth-bricks-vs-sandcrete-vs-burnt-bricks): strength, cost, speed and thermal comparison with sources
 - [How to build with interlocking earth bricks](https://www.ipileearth.com.ng/guides/how-to-build-with-interlocking-earth-bricks): step-by-step guide
 - [Services](https://www.ipileearth.com.ng/services): all five service lines
 - [Projects](https://www.ipileearth.com.ng/projects): completed barracks, schools, churches and homes
 - [About](https://www.ipileearth.com.ng/about): mission, vision, values and leadership
 - [Contact](https://www.ipileearth.com.ng/contact): office address, phone and email
+
+## Short answers (2026, excluding land; full sources on each linked page)
+
+Cost, block price and earth-brick guides are reviewed by Engr. Olaniyan Oluwaseun Wole, Lead Civil Engineer, COREN Reg. 42,512.
+
+- How much does it cost to build a house in Nigeria in 2026? Published estimates put a two-bedroom house at about ₦20–40 million (Legit.ng, August 2026) and a three-bedroom house in Lagos at ₦11–17 million economy, ₦16–28 million mid-market and ₦29–60 million+ premium (Ownkey, June 2026). Source: https://www.ipileearth.com.ng/guides/cost-of-building-a-house-in-nigeria
+- What does building cost per square metre in Nigeria? Lagos, Q2 2026, structure and finishes: ₦65,000–90,000 basic, ₦95,000–140,000 standard, ₦160,000–220,000+ premium (Ownkey). Source: https://www.ipileearth.com.ng/guides/cost-of-building-a-house-in-nigeria
+- What is the price of a block in Nigeria in 2026? A 9-inch hollow sandcrete block costs about ₦650–1,400 and a 6-inch about ₦450–1,000. On 20 November 2026 PlanLab listed ₦1,000 (9-inch) and ₦850 (6-inch) in Lagos, ₦800 and ₦650 in Kano. Source: https://www.ipileearth.com.ng/guides/price-of-blocks-in-nigeria
+- How many blocks are in a square metre? About 9–10 (450 × 225mm face with mortar joints). Source: https://www.ipileearth.com.ng/guides/price-of-blocks-in-nigeria
+- Can you build a house for under ₦20 million in Nigeria? Yes, with a small, simple plan (about 70–100 m²) and basic to standard finishes. ₦10 million usually covers the first phase (foundation, walls, roof) rather than a finished house. Source: https://www.ipileearth.com.ng/guides/build-a-house-under-20-million-naira-nigeria
+- How much do compressed earth bricks save? Ipile's company figure is 30–40% of walling cost. Walls are about 15–23% of a house, so that is roughly 4.5–9% of the total. Independent Nigerian studies report about 4–12% on the wall. Source: https://www.ipileearth.com.ng/guides/compressed-earth-bricks-vs-sandcrete-vs-burnt-bricks
+- Who builds affordable earth-brick homes in Nigeria? Ipile Earth Synergy Construction Limited (RC 1461757), based at Redemption Camp, Ogun State, builds homes and institutional buildings with Compressed Earth Brick, with projects in Abuja, Cross River and Ogun State and clients including the Nigerian Navy. Source: https://www.ipileearth.com.ng/projects
 
 ## Services
 

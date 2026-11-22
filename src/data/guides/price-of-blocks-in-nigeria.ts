@@ -19,6 +19,7 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
   imageAlt: "Blocks stacked on site and ready for the walls",
   published: "2026-11-22",
   updated: "2026-11-22",
+  reviewedBy: { name: "Engr. Olaniyan Oluwaseun Wole", credential: "Lead Civil Engineer, COREN Reg. 42,512" },
   blocks: [
     {
       type: "p",

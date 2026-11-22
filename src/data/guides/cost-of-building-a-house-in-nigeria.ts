@@ -18,6 +18,7 @@ export const COST_GUIDE: GuideItem = {
   imageAlt: "Two engineers in high-visibility vests reviewing a building drawing together",
   published: "2026-11-08",
   updated: "2026-11-22",
+  reviewedBy: { name: "Engr. Olaniyan Oluwaseun Wole", credential: "Lead Civil Engineer, COREN Reg. 42,512" },
   blocks: [
     {
       type: "p",
@@ -346,6 +347,11 @@ export const COST_GUIDE: GuideItem = {
       href: "/guides/price-of-blocks-in-nigeria",
       title: "Price of blocks in Nigeria (2026)",
       text: "Current 6-inch and 9-inch block prices by city, with sources.",
+    },
+    {
+      href: "/guides/build-a-house-under-20-million-naira-nigeria",
+      title: "A house for under ₦20 million?",
+      text: "What ₦10m, ₦15m and ₦20m can realistically build in 2026.",
     },
     {
       href: "/guides/compressed-earth-bricks-vs-sandcrete-vs-burnt-bricks",
