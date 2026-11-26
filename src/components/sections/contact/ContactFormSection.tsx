@@ -23,13 +23,25 @@ export function ContactFormSection() {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [error, setError] = React.useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, source: "Contact page form" }),
+      });
+      if (!res.ok) throw new Error();
       setIsSubmitted(true);
-    }, 700);
+    } catch {
+      setError("Sorry, your message could not be sent. Please try again or contact us on WhatsApp.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -156,6 +168,12 @@ export function ContactFormSection() {
                   className="w-full bg-transparent border-b border-black text-black placeholder:text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px] resize-y min-h-[80px]"
                 />
               </div>
+
+              {error && (
+                <p role="alert" className="font-[Urbanist] text-sm text-[#800020]">
+                  {error}
+                </p>
+              )}
 
               {/* Submit Button & Quick Popup Option */}
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

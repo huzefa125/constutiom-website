@@ -102,17 +102,26 @@ export function TimedPopupForm() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [error, setError] = React.useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate API submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, source: "Free consultation popup" }),
+      });
+      if (!res.ok) throw new Error();
       setIsSubmitted(true);
-      if (typeof window !== "undefined") {
-        sessionStorage.setItem("ipile_popup_dismissed", "true");
-      }
-    }, 750);
+      sessionStorage.setItem("ipile_popup_dismissed", "true");
+    } catch {
+      setError("Sorry, your request could not be sent. Please try again or message us on WhatsApp.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (!isOpen) return null;
@@ -281,6 +290,12 @@ export function TimedPopupForm() {
                     className="w-full rounded-[8px] border border-black/20 bg-black/[0.02] px-3.5 py-2 font-[Urbanist] text-sm text-black placeholder:text-black/40 focus:border-[#800020] focus:bg-white focus:outline-none transition-colors resize-none"
                   />
                 </div>
+
+                {error && (
+                  <p role="alert" className="font-[Urbanist] text-sm text-[#800020]">
+                    {error}
+                  </p>
+                )}
 
                 {/* Submit Button */}
                 <button
