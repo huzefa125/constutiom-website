@@ -1,7 +1,5 @@
 import nodemailer from "nodemailer";
 
-export const runtime = "nodejs";
-
 const FIELD_LABELS: Record<string, string> = {
   name: "Name",
   email: "Email",
