@@ -9,9 +9,9 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
   slug: "price-of-blocks-in-nigeria",
   short: "Price of Blocks in Nigeria",
   title: "Price of Blocks in Nigeria (2026)",
-  seoTitle: "Price of Blocks in Nigeria (2026): 6 & 9 Inch",
+  seoTitle: "Price of Blocks in Nigeria Today: Lagos, Abuja, PH",
   seoDescription:
-    "9-inch block: about ₦650–₦1,400. 6-inch: about ₦450–₦1,000. Prices by city, cost per m² of wall, blocks needed for a house, and make vs buy, with sources.",
+    "9-inch blocks from ₦650. Compare 2026 prices in Lagos, Abuja, Port Harcourt, Kano, Ibadan and Enugu, how many blocks a house needs, and make vs buy.",
   heroLines: ["PRICE OF BLOCKS", "IN NIGERIA (2026)"],
   heroText:
     "Current prices for 6-inch and 9-inch sandcrete blocks, how many you need, what a wall really costs, and why the cheapest block can cost you more.",

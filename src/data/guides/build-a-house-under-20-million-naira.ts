@@ -10,7 +10,7 @@ export const BUDGET_GUIDE: GuideItem = {
   title: "Can You Build a House for Under ₦20 Million in Nigeria? (2026)",
   seoTitle: "Build a House Under ₦20 Million in Nigeria (2026)",
   seoDescription:
-    "Yes, but only with a small, simple plan and basic finishes. What ₦10m, ₦15m and ₦20m can build in 2026, what to cut, and how to phase it, with sources.",
+    "Yes, with a small plan. What ₦10m, ₦15m and ₦20m build in 2026, why Ibadan, Enugu and Port Harcourt cost less than Lagos, and what to cut.",
   heroLines: ["BUILD A HOUSE UNDER", "₦20 MILLION IN NIGERIA"],
   heroText:
     "What ₦10 million, ₦15 million and ₦20 million can realistically build in Nigeria in 2026, where the money goes, and how to stay inside the budget.",
@@ -154,7 +154,7 @@ export const BUDGET_GUIDE: GuideItem = {
     {
       type: "ol",
       items: [
-        "Write down what the budget must cover: building only, or also land, fencing, borehole, fees and contingency.",
+        "Write down what the budget must cover: building only, or also land, fencing, borehole, fees and contingency. Our step-by-step guide on [how to plan a house in Nigeria](/guides/how-to-plan-a-house-in-nigeria) covers the full sequence.",
         "Choose a simple plan sized to the budget. About 70–100 square metres is a realistic starting point for ₦20 million.",
         "Get a bill of quantities for that plan from two or three builders, so you compare identical scope.",
         "Check current block and cement prices yourself. See our guide to the [price of blocks in Nigeria](/guides/price-of-blocks-in-nigeria).",

@@ -8,9 +8,9 @@ export const COST_GUIDE: GuideItem = {
   slug: "cost-of-building-a-house-in-nigeria",
   short: "Cost of Building a House",
   title: "Cost of Building a House in Nigeria (2026)",
-  seoTitle: "Cost of Building a House in Nigeria: 2026 Prices",
+  seoTitle: "Cost of Building a House in Nigeria 2026: Lagos & Abuja",
   seoDescription:
-    "2-bedroom: ₦20–40m. 3-bedroom: ₦11–60m. Cost per m², cement prices and a full budget breakdown for 2026, with sources. Land not included.",
+    "A 3-bedroom from about ₦11m. See 2026 costs in Lagos, Abuja, Port Harcourt and other cities, cost per m², and a full budget breakdown with sources.",
   heroLines: ["COST OF BUILDING", "A HOUSE IN NIGERIA"],
   heroText:
     "Published 2026 price ranges, cost per square metre, where the money goes, and a worked example of what earth bricks can save.",
