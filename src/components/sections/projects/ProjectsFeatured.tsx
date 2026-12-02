@@ -2,12 +2,13 @@
 
 import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { PROJECTS_DATA } from "@/data/projects";
+import { PROJECTS_DATA, projectPath } from "@/data/projects";
 
 // One slide per site photo, across every project
 const SLIDES = PROJECTS_DATA.flatMap((p) =>
-  p.photos.map((src, i) => ({ src, id: p.id, name: p.name, location: p.location, n: i + 1, total: p.photos.length })),
+  p.photos.map((src, i) => ({ src, href: projectPath(p), name: p.name, location: p.location, n: i + 1, total: p.photos.length })),
 );
 
 export function ProjectsFeatured() {
@@ -88,9 +89,9 @@ export function ProjectsFeatured() {
           className="mt-10 flex cursor-grab touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {SLIDES.map((s) => (
-            <a
+            <Link
               key={s.src}
-              href={`#${s.id}`}
+              href={s.href}
               draggable={false}
               onClick={(e) => {
                 if (drag.current.moved) e.preventDefault();
@@ -116,7 +117,7 @@ export function ProjectsFeatured() {
                   View project ↗
                 </span>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
 

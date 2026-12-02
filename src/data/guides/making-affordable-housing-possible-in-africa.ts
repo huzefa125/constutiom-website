@@ -155,7 +155,7 @@ export const OLUWOLE_AFRICA_HOUSING_GUIDE: GuideItem = {
     },
     {
       type: "p",
-      text: "At the [Nigerian Navy Barracks at Kuje](/projects#navy-barracks-kuje), Ipile delivered residential quarters that withstand high foot traffic and seasonal rains while keeping interior temperatures pleasant without round-the-clock air conditioning. Similarly, at the [Navy Barracks in Atimbo, Calabar](/projects#navy-barracks-atimbo), the structures have proven their resilience against coastal humidity and heavy rainfall. Additional installations at the Defence Intelligence College in Karu, Abuja, and educational facilities at Akpabuyo demonstrate that CEB technology is fully capable of meeting institutional-grade building codes.",
+      text: "At the [Nigerian Navy Barracks at Kuje](/projects/nigerian-navy-barracks-kuje), Ipile delivered residential quarters that withstand high foot traffic and seasonal rains while keeping interior temperatures pleasant without round-the-clock air conditioning. Similarly, at the [Navy Barracks in Atimbo, Calabar](/projects/navy-barracks-atimbo), the structures have proven their resilience against coastal humidity and heavy rainfall. Additional installations at the Defence Intelligence College in Karu, Abuja, and educational facilities at Akpabuyo demonstrate that CEB technology is fully capable of meeting institutional-grade building codes.",
     },
     {
       type: "h2",

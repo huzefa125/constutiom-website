@@ -37,7 +37,7 @@ export function Footer() {
             <div className="flex flex-col gap-4">
               <h2 className={headingClass}>Quick links</h2>
               <ul className="flex flex-col gap-3">
-                {MAIN_NAV_ITEMS.map((item) => (
+                {MAIN_NAV_ITEMS.filter((item) => item.href !== "/guides").map((item) => (
                   <li key={item.title}>
                     <Link href={item.href} className={linkClass}>
                       {item.title}
@@ -61,13 +61,18 @@ export function Footer() {
                     Compressed Earth Bricks
                   </Link>
                 </li>
-                {GUIDES_DATA.map((guide) => (
+                {GUIDES_DATA.slice(0, 3).map((guide) => (
                   <li key={guide.slug}>
                     <Link href={`/guides/${guide.slug}`} className={linkClass}>
                       {guide.short}
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link href="/guides" className={linkClass}>
+                    All building guides
+                  </Link>
+                </li>
                 <li>
                   <Link href="/press" className={linkClass}>
                     In the news

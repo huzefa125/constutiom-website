@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Minus } from "lucide-react";
-import { PROJECTS_DATA, type ProjectItem } from "@/data/projects";
+import { PROJECTS_DATA, projectPath, type ProjectItem } from "@/data/projects";
 
 type Filter = "All" | ProjectItem["category"];
 const FILTERS: Filter[] = ["All", "Infrastructure", "Residential", "Commercial"];
@@ -128,7 +129,9 @@ export function ProjectsWorks() {
 
                   <div className="mt-5 flex items-start justify-between gap-4">
                     <h3 className="font-heading text-[22px] font-semibold uppercase leading-[1] text-black sm:text-[28px]">
-                      {p.name}
+                      <Link href={projectPath(p)} className="transition-colors hover:text-[#800020]">
+                        {p.name}
+                      </Link>
                     </h3>
                     {" "}
                     <button

@@ -114,7 +114,7 @@ export const MOFI_DEAL_GUIDE: GuideItem = {
     },
     {
       type: "p",
-      text: "As demonstrated by [Ipile Earth Synergy](/about) across landmark projects like the [Nigerian Navy Barracks at Kuje](/projects#navy-barracks-kuje), real affordability is achieved at the site level:",
+      text: "As demonstrated by [Ipile Earth Synergy](/about) across landmark projects like the [Nigerian Navy Barracks at Kuje](/projects/nigerian-navy-barracks-kuje), real affordability is achieved at the site level:",
     },
     {
       type: "ul",

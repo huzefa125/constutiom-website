@@ -133,7 +133,7 @@ export default function CompressedEarthBricksPage() {
               Navy Barracks at Atimbo
             </Link>{" "}
             and the{" "}
-            <Link href="/projects#navy-school-akpabuyo" className="text-[#800020] underline underline-offset-4">
+            <Link href="/projects/navy-school-akpabuyo" className="text-[#800020] underline underline-offset-4">
               Navy School at Akpabuyo
             </Link>
             , as well as bungalows at RCCG. These projects show CEB working at barracks, school and residential scale.

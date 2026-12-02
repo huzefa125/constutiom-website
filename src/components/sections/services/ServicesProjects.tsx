@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { PROJECTS_DATA } from "@/data/projects";
+import { PROJECTS_DATA, projectPath } from "@/data/projects";
 import { HoverExpand_001 } from "@/components/ui/skiper-ui/skiper52";
 import { SectionHeading } from "./SectionHeading";
 
@@ -52,7 +52,7 @@ export function ServicesProjects() {
             alt: `${p.name}, ${p.location}`,
             title: p.name,
             label: String(i + 1).padStart(2, "0"),
-            href: `/projects#${p.id}`,
+            href: projectPath(p),
             linkText: `View ${p.name}`,
           }))}
         />

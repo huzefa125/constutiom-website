@@ -45,6 +45,10 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
     ],
   },
   {
+    title: "Building Guides",
+    href: "/guides",
+  },
+  {
     title: "Contact",
     href: "/contact",
   },

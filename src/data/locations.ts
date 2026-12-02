@@ -108,7 +108,7 @@ export const LOCATIONS_DATA: LocationItem[] = [
     imageAlt: "Homes built by Ipile Earth Synergy with paved access, lit at dusk",
     answer:
       "Ipile Earth Synergy has a site office at Estate 15, Redemption Camp, on the Lagos-Ibadan Expressway in Ogun State. There we have designed and built luxury, deluxe, standard and basic apartments to client demand, using Compressed Earth Brick to keep the cost of each level of home lower.",
-    projects: [],
+    projects: ["rccg-mission-house", "rccg-multipurpose-pavilion"],
     facts: [
       "Our site office is at Estate 15, Redemption Camp, Lagos-Ibadan Expressway.",
       "We have built four levels of home there: luxury, deluxe, standard and basic apartments.",

@@ -2,7 +2,7 @@ import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import { PROJECTS_DATA } from "@/data/projects";
+import { PROJECTS_DATA, projectPath } from "@/data/projects";
 
 export function Projects() {
   return (
@@ -44,7 +44,7 @@ export function Projects() {
           {PROJECTS_DATA.slice(0, 4).map((project, index) => (
             <Link
               key={project.id}
-              href="/projects"
+              href={projectPath(project)}
               className={`group block ${index % 2 === 1 ? "md:mt-16" : ""}`}
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#e9e9e9]">

@@ -9,7 +9,7 @@ import { ServiceFaq } from "@/components/sections/services/ServiceFaq";
 import { ServiceHero } from "@/components/sections/services/ServiceHero";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { LOCATIONS_DATA, getLocationBySlug } from "@/data/locations";
-import { PROJECTS_DATA } from "@/data/projects";
+import { PROJECTS_DATA, projectPath } from "@/data/projects";
 import { SERVICES_DATA } from "@/data/services";
 import { SITE_URL, breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
@@ -102,7 +102,7 @@ export default async function LocationPage({ params }: Props) {
             <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12">
               {projects.map((project) => (
                 <li key={project.id}>
-                  <Link href={`/projects#${project.id}`} className="group block">
+                  <Link href={projectPath(project)} className="group block">
                     <div className="relative aspect-[16/11] overflow-hidden rounded-[14px] bg-[#e9e9e9]">
                       <Image
                         src={project.image}

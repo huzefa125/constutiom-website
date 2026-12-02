@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { PROJECTS_DATA, projectPath } from "@/data/projects";
+import { breadcrumbSchema, itemListSchema, pageMetadata } from "@/lib/seo";
 import { ProjectsHero } from "@/components/sections/projects/ProjectsHero";
 import { ProjectsIntro } from "@/components/sections/projects/ProjectsIntro";
 import { ProjectsWorks } from "@/components/sections/projects/ProjectsWorks";
@@ -29,10 +30,13 @@ export default function ProjectsPage() {
   return (
     <div className="flex w-full flex-col bg-[#f7f7f7]">
       <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Projects", path: "/projects" },
-        ])}
+        data={[
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Projects", path: "/projects" },
+          ]),
+          itemListSchema(PROJECTS_DATA.map((p) => ({ name: p.name, path: projectPath(p) }))),
+        ]}
       />
       <ProjectsHero />
       <ProjectsIntro />

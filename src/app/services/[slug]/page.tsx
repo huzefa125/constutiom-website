@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { SERVICES_DATA, getServiceById } from "@/data/services";
 import { COMPANY_DATA } from "@/data/company";
-import { PROJECTS_DATA } from "@/data/projects";
+import { PROJECTS_DATA, projectPath } from "@/data/projects";
 import { SERVICE_CONTENT } from "@/data/service-content";
 import { Cta } from "@/components/sections/Cta";
 import { RelatedLinks, type RelatedLink } from "@/components/sections/services/RelatedLinks";
@@ -119,7 +119,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               {relatedProjects.map((project, i) => (
                 <span key={project.id}>
                   {i > 0 && " and "}
-                  <Link href={`/projects#${project.id}`} className="text-[#800020] underline underline-offset-4">
+                  <Link href={projectPath(project)} className="text-[#800020] underline underline-offset-4">
                     {project.name}
                   </Link>
                 </span>
