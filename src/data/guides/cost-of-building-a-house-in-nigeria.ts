@@ -8,9 +8,9 @@ export const COST_GUIDE: GuideItem = {
   slug: "cost-of-building-a-house-in-nigeria",
   short: "Cost of Building a House",
   title: "Cost of Building a House in Nigeria (2026)",
-  seoTitle: "Cost of Building a House in Nigeria 2026: Lagos & Abuja",
+  seoTitle: "Cost of Building a House in Nigeria 2026: Full Breakdown",
   seoDescription:
-    "A 3-bedroom from about ₦11m. See 2026 costs in Lagos, Abuja, Port Harcourt and other cities, cost per m², and a full budget breakdown with sources.",
+    "How much to build a house in Nigeria in 2026: a 3-bedroom from about ₦11m excluding land. Cost per m², foundation-to-finishes breakdown and city differences.",
   heroLines: ["COST OF BUILDING", "A HOUSE IN NIGERIA"],
   heroText:
     "Published 2026 price ranges, cost per square metre, where the money goes, and a worked example of what earth bricks can save.",
@@ -237,6 +237,25 @@ export const COST_GUIDE: GuideItem = {
     },
     {
       type: "h2",
+      id: "mistakes",
+      text: "Which mistakes push up the cost of building a house?",
+      answer:
+        "The costliest mistakes are starting without final drawings and a bill of quantities, changing the design halfway through, buying weak blocks to save a few naira, stockpiling materials that are stolen or spoil, and skipping supervision. Each one leads to rework or waste, which costs more than doing the job right first time.",
+    },
+    {
+      type: "ul",
+      items: [
+        "**Building without final drawings.** Every change after work starts means demolition, new materials and more labour. Fix the plan first. Our guide on [how to plan a house in Nigeria](/guides/how-to-plan-a-house-in-nigeria) sets out the order.",
+        "**No bill of quantities.** Without one, quotes cannot be compared and costs creep up item by item.",
+        "**Buying on price alone.** Blocks below the NIS 87 strength minimum, as found in the studies above, can crack and need replacing.",
+        "**Stockpiling materials.** Cement left on site hardens in the rain and blocks get stolen. Buy close to when you build.",
+        "**No supervision.** Wrong mixes, poor curing and wrong levels are cheap to prevent and expensive to fix.",
+        "**Choosing a builder without checks.** See [how to choose a building contractor in Nigeria](/guides/how-to-choose-a-building-contractor-in-nigeria) before you sign.",
+        "**No contingency.** Prices moved quickly in 2026. A budget with no slack stalls halfway.",
+      ],
+    },
+    {
+      type: "h2",
       id: "next-steps",
       text: "How do you turn these numbers into a budget for your own house?",
       answer:
@@ -255,7 +274,7 @@ export const COST_GUIDE: GuideItem = {
     },
     {
       type: "p",
-      text: "If you would like a priced estimate for your own plot and plan, [send us your brief](/contact#contact-form). We will tell you honestly what an earth-brick build would save you against sandcrete, and what it would not.",
+      text: "If you would like a priced estimate for your own plot and plan, [send us your brief](/contact#contact-form). We will tell you honestly what an earth-brick build would save you against sandcrete, and what it would not. To see what we deliver, look at the [Nigerian Navy housing at Kuje, Abuja](/projects/nigerian-navy-barracks-kuje), 100 units from studios to three-bedroom apartments, or read how our [building construction service](/services/construction) works.",
     },
   ],
   faqs: [
@@ -343,6 +362,16 @@ export const COST_GUIDE: GuideItem = {
     },
   ],
   related: [
+    {
+      href: "/services/construction",
+      title: "Building construction services",
+      text: "Homes, estates and civil works, from site assessment to handover.",
+    },
+    {
+      href: "/projects",
+      title: "Our completed projects",
+      text: "Navy housing, schools and homes built in Abuja, Cross River and Ogun State.",
+    },
     {
       href: "/guides/price-of-blocks-in-nigeria",
       title: "Price of blocks in Nigeria (2026)",

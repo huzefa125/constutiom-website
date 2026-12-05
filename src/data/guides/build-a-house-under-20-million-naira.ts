@@ -7,11 +7,11 @@ import type { GuideItem } from "../guide-types";
 export const BUDGET_GUIDE: GuideItem = {
   slug: "build-a-house-under-20-million-naira-nigeria",
   short: "House Under ₦20 Million",
-  title: "Can You Build a House for Under ₦20 Million in Nigeria? (2026)",
-  seoTitle: "Build a House Under ₦20 Million in Nigeria (2026)",
+  title: "Can ₦20 Million Build a House in Nigeria in 2026?",
+  seoTitle: "Can ₦20 Million Build a House in Nigeria in 2026?",
   seoDescription:
-    "Yes, with a small plan. What ₦10m, ₦15m and ₦20m build in 2026, why Ibadan, Enugu and Port Harcourt cost less than Lagos, and what to cut.",
-  heroLines: ["BUILD A HOUSE UNDER", "₦20 MILLION IN NIGERIA"],
+    "Yes, with a small plan: about 70–100 m² at standard finish, excluding land. What ₦10m, ₦15m and ₦20m build in 2026, in Lagos and elsewhere, and what to cut.",
+  heroLines: ["CAN ₦20 MILLION BUILD", "A HOUSE IN NIGERIA?"],
   heroText:
     "What ₦10 million, ₦15 million and ₦20 million can realistically build in Nigeria in 2026, where the money goes, and how to stay inside the budget.",
   image: "/images/service-photos/construction-3.webp",
@@ -68,6 +68,28 @@ export const BUDGET_GUIDE: GuideItem = {
     {
       type: "p",
       text: "The 70 to 100 square metre figure is our estimate, not a published one. It comes from comparing these structure-and-finish costs with the full-house ranges above: in the published figures, everything outside structure and finishes roughly matches or exceeds the structure-and-finish cost itself. If your plan is bigger than 100 square metres, expect to need more than ₦20 million, or to build in phases.",
+    },
+    {
+      type: "h2",
+      id: "lagos",
+      text: "Can ₦20 million build a house in Lagos?",
+      answer:
+        "Yes, a small one, excluding land. The rates in this guide are Lagos rates, and Ownkey puts an economy three-bedroom house in Lagos at ₦11–17 million (June 2026). Ownkey also puts Ibadan, Enugu and Port Harcourt 10–25% below Lagos, so the same ₦20 million stretches further outside Lagos.",
+    },
+    {
+      type: "p",
+      text: "The bigger problem in Lagos is usually land, not the building. Every figure in this guide excludes land, and Lagos plots are among the dearest in the country. If your ₦20 million has to buy the plot as well, a complete house in Lagos is unlikely. If you already own land, or can build on family land, the budget goes on the building alone. We have built in [Abuja](/locations/abuja), [Cross River](/locations/cross-river) and [Ogun State](/locations/ogun), where Redemption Camp on the Lagos–Ibadan Expressway is our base.",
+    },
+    {
+      type: "h2",
+      id: "land-vs-building",
+      text: "Should ₦20 million cover land and the building?",
+      answer:
+        "Decide this first, because it changes everything. Published 2026 house costs all exclude land, so ₦20 million for the building alone buys a modest bungalow. If the same ₦20 million must also pay for land, documents and approval, far less is left for the house, and phasing becomes almost certain.",
+    },
+    {
+      type: "p",
+      text: "Land prices vary too widely between and within cities to give a useful national figure, so we have not printed one. Get the land price, survey, title documents and approval fees for your area in writing, subtract them from your budget, and plan the house around what is left. Before you pay for land, read our guides to [land documents in Nigeria](/guides/land-documents-in-nigeria) and [building approval](/guides/building-approval-in-nigeria).",
     },
     {
       type: "h2",
@@ -163,10 +185,18 @@ export const BUDGET_GUIDE: GuideItem = {
     },
     {
       type: "p",
-      text: "If you have a budget and a plot, [tell us both](/contact#contact-form). We will tell you honestly what size and finish your budget can build, in earth bricks and in sandcrete.",
+      text: "If you have a budget and a plot, [tell us both](/contact#contact-form). We will tell you honestly what size and finish your budget can build, in earth bricks and in sandcrete. For an idea of the homes we deliver, see the [Nigerian Navy housing at Kuje](/projects/nigerian-navy-barracks-kuje), which includes two- and three-bedroom apartments, and our [building construction service](/services/construction).",
     },
   ],
   faqs: [
+    {
+      q: "Can 20 million build a house in Nigeria?",
+      a: "Yes, if the house is small and simple. ₦20 million, excluding land, can realistically build a two- or three-bedroom bungalow of about 70–100 square metres with standard finishes at 2026 prices (our estimate from published rates). Larger plans or premium finishes need more, or a phased build.",
+    },
+    {
+      q: "Can ₦20 million build a house in Lagos?",
+      a: "A small bungalow, yes, if you already own the land. Ownkey puts an economy three-bedroom house in Lagos at ₦11–17 million (June 2026), excluding land. If the ₦20 million must also buy a Lagos plot, a complete house is unlikely.",
+    },
     {
       q: "Can I build a 3-bedroom house with ₦15 million in Nigeria?",
       a: "Possibly, at economy finish. Ownkey puts an economy three-bedroom house in Lagos at ₦11–17 million (June 2026), excluding land. That means a compact plan, standard fittings and tight control of scope. Outside Lagos, Ownkey says costs run 10–25% lower, which helps.",
@@ -225,6 +255,16 @@ export const BUDGET_GUIDE: GuideItem = {
       href: "/guides/cost-of-building-a-house-in-nigeria",
       title: "Cost of building a house in Nigeria",
       text: "Published 2026 price ranges, cost per square metre and where the money goes.",
+    },
+    {
+      href: "/services/construction",
+      title: "Building construction services",
+      text: "Homes, estates and civil works, from site assessment to handover.",
+    },
+    {
+      href: "/projects/nigerian-navy-barracks-kuje",
+      title: "Navy housing, Kuje, Abuja",
+      text: "100 units, from studios to three-bedroom apartments, in earth brick.",
     },
     {
       href: "/guides/price-of-blocks-in-nigeria",

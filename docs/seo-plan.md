@@ -1,10 +1,35 @@
 # Ipile Earth SEO plan
 
-Last updated: 7 November 2026
+Last updated: 5 December 2026
 
 ## Status
 
-The domain www.ipileearth.com.ng currently shows a Hostinger parked page and HTTPS fails. Google cannot see this site until it is deployed.
+The site is live. `ipileearth.com.ng` redirects (308) to `https://www.ipileearth.com.ng`, which matches `SITE_URL` and every canonical tag.
+
+Search Console baseline, 6 November to 2 December 2026: 60 clicks, 2,846 impressions, 2.11% CTR, latest average position 6.8, peak 462 impressions in a day. The 90-day targets (directional, not promised): 800+ daily impressions, 20+ daily clicks, CTR 3%+.
+
+## 90-day plan (from 5 December 2026)
+
+### Done in the site code, 5 December 2026
+
+| Plan item | Change |
+| --- | --- |
+| Block-price article (cluster B) | Title "Price of Blocks in Nigeria 2026: 6 & 9-Inch Prices", H1 "How much is a block in Nigeria in 2026?", new hollow vs solid section, FAQs for "how much is one block" and solid vs hollow, links to the cost guide, ₦20m guide, construction service and two projects |
+| Cost guide (cluster A) | Title "Cost of Building a House in Nigeria 2026: Full Breakdown", new "mistakes that push up the cost" section, links to the construction service, projects page and Kuje project |
+| ₦20m guide (cluster A) | Title and H1 "Can ₦20 Million Build a House in Nigeria in 2026?", new sections on Lagos and on land vs building, FAQs for "can 20 million build a house" and "in Lagos", links to the construction service and Kuje project |
+| Internal linking | Service pages now link to guides (`guides` in `src/data/services.ts`). Every project page links to the cost guide |
+
+No new prices were added. Every figure in the new text is already sourced elsewhere in the same guide. The new sections still need to be read by Engr. Olaniyan before the "Reviewed by" line can stand for them.
+
+### Still to do
+
+1. **Price refresh.** The block and cost guides were last checked on 22 November 2026. Re-check PlanLab and the other sources, then update the figures and the `updated` date. Do this monthly for the block guide.
+2. **Search Console pages export.** Map each query to the URL that ranks for it. Check that "cost of building a house" queries land on the cost guide and not on the ₦20m guide (possible cannibalisation), and that block queries land on the block guide.
+3. **CTR check.** Two to three weeks after these title changes are indexed, compare CTR per page with the baseline above.
+4. **Commercial keywords (cluster C).** "Fireproof exterior cladding Abuja" has impressions, but Ipile does not list cladding as a service. Do not create a page for it unless Ipile actually offers it. "Construction company near me" needs a Google Business Profile for each real office.
+5. **Project evidence.** Add unit counts, dates, scope and a client quote to each project page where the client allows it.
+6. **Solid block prices and block counts by house type.** Add them only from a dated source or Ipile's own priced bills of quantities.
+7. **Backlinks.** Nigerian construction and real-estate press, building material suppliers, industry associations, project partners. No paid or bulk links.
 
 ## Keyword map
 

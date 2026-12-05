@@ -8,11 +8,11 @@ import type { GuideItem } from "../guide-types";
 export const BLOCK_PRICE_GUIDE: GuideItem = {
   slug: "price-of-blocks-in-nigeria",
   short: "Price of Blocks in Nigeria",
-  title: "Price of Blocks in Nigeria (2026)",
-  seoTitle: "Price of Blocks in Nigeria Today: Lagos, Abuja, PH",
+  title: "How Much Is a Building Block in Nigeria in 2026?",
+  seoTitle: "Price of Blocks in Nigeria 2026: 6 & 9-Inch Prices",
   seoDescription:
-    "9-inch blocks from ₦650. Compare 2026 prices in Lagos, Abuja, Port Harcourt, Kano, Ibadan and Enugu, how many blocks a house needs, and make vs buy.",
-  heroLines: ["PRICE OF BLOCKS", "IN NIGERIA (2026)"],
+    "A 9-inch block costs about ₦650–₦1,400 and a 6-inch block ₦450–₦1,000 in 2026. Dated prices by city, hollow vs solid, and how many a house needs.",
+  heroLines: ["HOW MUCH IS A BLOCK", "IN NIGERIA IN 2026?"],
   heroText:
     "Current prices for 6-inch and 9-inch sandcrete blocks, how many you need, what a wall really costs, and why the cheapest block can cost you more.",
   image: "/images/service-photos/general-contracts-procurement-3.webp",
@@ -78,6 +78,17 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
     },
     {
       type: "h2",
+      id: "hollow-vs-solid",
+      text: "What is the difference between hollow and solid blocks?",
+      answer:
+        "A hollow block has open cores through it, and a solid block does not. Hollow blocks are lighter and use less sand and cement, so they cost less and are used for most walls. Solid blocks are heavier and dearer, and are generally used only where the structural drawings call for them, such as walls that carry extra load.",
+    },
+    {
+      type: "p",
+      text: "All the prices in this guide are for **hollow** sandcrete blocks, because that is what the published sources quote. None of the 2026 sources we checked gives a dated price for solid blocks, so we have not printed one. Expect a solid block of the same size to cost more than a hollow one, because it contains more material, and ask your yard to quote both. Whether you need solid blocks, and where, is a design decision: follow your structural drawings, not the block yard’s advice. If you do not have drawings yet, our [structural design service](/services/structural-design) can prepare them.",
+    },
+    {
+      type: "h2",
       id: "per-square-metre",
       text: "How much does a square metre of block wall cost?",
       answer:
@@ -117,7 +128,7 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
     },
     {
       type: "p",
-      text: "To work out your own count, add up the length of every wall, multiply by the wall height to get the area, subtract doors and windows, and multiply by ten. Do this separately for 9-inch and 6-inch walls. Then add 5–8% for broken blocks and cutting. A quantity surveyor will do this from your drawings as part of a bill of quantities, which is more reliable than any rule of thumb.",
+      text: "To work out your own count, add up the length of every wall, multiply by the wall height to get the area, subtract doors and windows, and multiply by ten. Do this separately for 9-inch and 6-inch walls. Then add 5–8% for broken blocks and cutting. A quantity surveyor will do this from your drawings as part of a bill of quantities, which is more reliable than any rule of thumb. For what the blocks mean for the whole house, see our guide to the [cost of building a house in Nigeria](/guides/cost-of-building-a-house-in-nigeria), and if your budget is fixed, [what ₦20 million can build](/guides/build-a-house-under-20-million-naira-nigeria).",
     },
     {
       type: "h2",
@@ -192,10 +203,18 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
     },
     {
       type: "p",
-      text: "If you would like a price for your walls in sandcrete and in interlocking earth blocks, [send us your plan](/contact#contact-form). We will give you both numbers per square metre, even if sandcrete comes out ahead for your site.",
+      text: "If you would like a price for your walls in sandcrete and in interlocking earth blocks, [send us your plan](/contact#contact-form). We will give you both numbers per square metre, even if sandcrete comes out ahead for your site. You can see walls we have built, from the [100-unit Navy housing scheme at Kuje, Abuja](/projects/nigerian-navy-barracks-kuje) to the [RCCG Mission House at Redemption Camp](/projects/rccg-mission-house), and how our [building construction service](/services/construction) runs from site assessment to handover.",
     },
   ],
   faqs: [
+    {
+      q: "How much is one block in Nigeria?",
+      a: "In 2026, one 9-inch hollow sandcrete block costs about ₦650 to ₦1,400 and one 6-inch block about ₦450 to ₦1,000, at the yard and before delivery. The most recent figures we found (PlanLab, 20 November 2026) are ₦1,000 and ₦850 in Lagos, and ₦800 and ₦650 in Kano.",
+    },
+    {
+      q: "Are solid blocks more expensive than hollow blocks?",
+      a: "Yes. A solid block of the same size contains more sand and cement, so it costs more. The published 2026 prices in this guide are all for hollow blocks. Ask your block yard to quote both, and use solid blocks only where your structural drawings call for them.",
+    },
     {
       q: "What is the price of a 9-inch block in Lagos?",
       a: "PlanLab put a 9-inch hollow sandcrete block at ₦1,000 in Lagos on 20 November 2026, within a range of ₦650 to ₦1,000. Other 2026 sources give ₦666 (June) and ₦950 to ₦1,400 (February). Get local quotes, as prices differ between yards and areas of Lagos.",
@@ -269,6 +288,16 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
       href: "/guides/cost-of-building-a-house-in-nigeria",
       title: "Cost of building a house in Nigeria",
       text: "Published 2026 price ranges for two-, three- and four-bedroom houses, with sources.",
+    },
+    {
+      href: "/guides/build-a-house-under-20-million-naira-nigeria",
+      title: "Can ₦20 million build a house?",
+      text: "What ₦10m, ₦15m and ₦20m can realistically build in 2026.",
+    },
+    {
+      href: "/services/construction",
+      title: "Building construction services",
+      text: "Homes, estates and civil works, from site assessment to handover.",
     },
     {
       href: "/guides/compressed-earth-bricks-vs-sandcrete-vs-burnt-bricks",

@@ -27,6 +27,8 @@ export interface ServiceItem {
   seoDescription: string;
   related: string[];
   projects: string[];
+  /** Guide slugs linked from the service page, so cost and planning articles feed enquiries. */
+  guides?: string[];
 }
 
 const S = "/images/service-photos";
@@ -68,6 +70,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Building construction company in Nigeria. Homes, estates, institutions, roads and civil works built with Compressed Earth Brick by one accountable team.",
     related: ["structural-design", "building-maintenance"],
     projects: ["navy-barracks-kuje", "navy-barracks-atimbo"],
+    guides: ["cost-of-building-a-house-in-nigeria", "build-a-house-under-20-million-naira-nigeria", "how-to-choose-a-building-contractor-in-nigeria"],
   },
   {
     id: "building-maintenance",
@@ -142,6 +145,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Structural design and building plans in Nigeria. We draft, design and project-manage new builds, modern CEB home plans and full site developments.",
     related: ["construction", "general-contracts-procurement"],
     projects: ["navy-school-akpabuyo", "karu-housing-development"],
+    guides: ["how-to-plan-a-house-in-nigeria", "building-approval-in-nigeria"],
   },
   {
     id: "property-facility-management",
@@ -216,6 +220,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       "General contractor and building materials supplier in Nigeria: procurement, logistics, construction equipment, raw materials and builders' requisites.",
     related: ["construction", "building-maintenance"],
     projects: ["navy-barracks-atimbo", "rccg-multipurpose-pavilion"],
+    guides: ["price-of-blocks-in-nigeria"],
   },
 ];
 

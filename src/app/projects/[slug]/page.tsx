@@ -130,6 +130,11 @@ export default async function ProjectPage({ params }: Props) {
             ? [{ href: `/locations/${location.slug}`, title: location.seoTitle, text: location.heroText }]
             : []),
           { href: projectPath(next), title: next.name, text: next.description },
+          {
+            href: "/guides/cost-of-building-a-house-in-nigeria",
+            title: "Cost of building a house in Nigeria",
+            text: "Published 2026 price ranges, cost per square metre and where the money goes.",
+          },
         ]}
       />
 
