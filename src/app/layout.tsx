@@ -5,6 +5,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { TimedPopupForm } from "@/components/ui/TimedPopupForm";
+import { MobileActionBar } from "@/components/ui/MobileActionBar";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { DEFAULT_OG_IMAGE, ORGANIZATION_SCHEMA, SITE_URL, WEBSITE_SCHEMA } from "@/lib/seo";
 
@@ -82,12 +83,13 @@ export default function RootLayout({
       className={`${phudu.variable} ${urbanist.variable} scroll-smooth antialiased`}
     >
       <GoogleTagManager gtmId="GTM-PH2GLK6T" />
-      <body suppressHydrationWarning className="min-h-screen flex flex-col bg-[#F7C290] text-[#242424]">
+      <body suppressHydrationWarning className="min-h-screen flex flex-col bg-[#F7C290] pb-[calc(56px+env(safe-area-inset-bottom))] text-[#242424] md:pb-0">
         <JsonLd data={[ORGANIZATION_SCHEMA, WEBSITE_SCHEMA]} />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
         <TimedPopupForm />
+        <MobileActionBar />
       </body>
     </html>
   );

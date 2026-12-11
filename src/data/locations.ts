@@ -26,9 +26,9 @@ export const LOCATIONS_DATA: LocationItem[] = [
     slug: "abuja",
     place: "Abuja",
     region: "Federal Capital Territory",
-    seoTitle: "Construction Company in Abuja (FCT)",
+    seoTitle: "Building Contractor & Construction in Abuja",
     seoDescription:
-      "Construction company in Abuja building homes and housing estates in Compressed Earth Brick. Our work includes 100 housing units for the Nigerian Navy at Kuje.",
+      "Building contractor in Abuja (FCT). We built 100 housing units for the Nigerian Navy at Kuje and homes at Karu. Request a quotation for your plot.",
     heroLines: ["Construction Company", "in Abuja"],
     heroText:
       "Homes, estates and institutional housing in Abuja (FCT), built with Compressed Earth Brick and delivered by our own crews.",
@@ -64,7 +64,7 @@ export const LOCATIONS_DATA: LocationItem[] = [
     region: "Cross River State",
     seoTitle: "Construction Company in Cross River State",
     seoDescription:
-      "Construction company in Cross River State, Nigeria. We built the Nigerian Navy barracks at Atimbo, Calabar, and the Navy school at Akpabuyo in Compressed Earth Brick.",
+      "Construction company in Cross River State. We built the Nigerian Navy barracks at Atimbo, Calabar, and the Navy school at Akpabuyo in Compressed Earth Brick.",
     heroLines: ["Construction Company", "in Cross River"],
     heroText:
       "Barracks, housing and a school campus in Cross River State, built with Compressed Earth Brick for a wet coastal climate.",
@@ -100,7 +100,7 @@ export const LOCATIONS_DATA: LocationItem[] = [
     region: "Ogun State",
     seoTitle: "Home Builders at Redemption Camp, Ogun State",
     seoDescription:
-      "Home builders at Redemption Camp on the Lagos-Ibadan Expressway, Ogun State. Luxury, deluxe, standard and basic homes in Compressed Earth Brick by Ipile Earth Synergy.",
+      "Home builders at Redemption Camp, Lagos-Ibadan Expressway, Ogun State. Luxury, deluxe, standard and basic homes in Compressed Earth Brick, with a site office.",
     heroLines: ["Home Builders", "in Ogun State"],
     heroText:
       "Our site office is at Redemption Camp on the Lagos-Ibadan Expressway, where we design and build homes for different budgets.",

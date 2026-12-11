@@ -10,7 +10,7 @@ export const LAND_GUIDE: GuideItem = {
   slug: "land-documents-in-nigeria",
   short: "Land Documents in Nigeria",
   title: "Land Documents in Nigeria, and How to Check Land Before You Buy (2026)",
-  seoTitle: "Land Documents in Nigeria: Check Before You Buy",
+  seoTitle: "Land Documents in Nigeria: C of O, Consent & How to Verify",
   seoDescription:
     "C of O, Governor’s consent, excision, gazette: which papers protect you, how a land search works in Lagos and Abuja, and the scams to spot first.",
   heroLines: ["LAND DOCUMENTS", "IN NIGERIA"],
@@ -20,6 +20,7 @@ export const LAND_GUIDE: GuideItem = {
   imageAlt: "Builders laying earth-brick walls on a residential plot",
   published: "2026-11-29",
   updated: "2026-11-29",
+  cta: "project",
   blocks: [
     {
       type: "p",

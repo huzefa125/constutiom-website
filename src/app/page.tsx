@@ -10,14 +10,14 @@ import { Cta } from "@/components/sections/Cta";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const homeMeta = pageMetadata({
-  title: "Affordable Homes & Construction in Nigeria",
+  title: "Construction Company & Affordable Homes in Nigeria",
   description:
-    "Affordable homes and construction in Nigeria. Ipile Earth Synergy builds with Compressed Earth Brick, saving 30–40% on walling cost. Call +234 812 686 8754.",
+    "Ipile Earth Synergy is a building contractor in Nigeria: homes, estates and institutions in Compressed Earth Brick since 2017. Call +234 812 686 8754.",
   path: "/",
 });
 
 /** The root page does not inherit the layout title template, so the brand is added here. */
-export const metadata: Metadata = { ...homeMeta, title: { absolute: "Affordable Homes & Construction in Nigeria | Ipile Earth" } };
+export const metadata: Metadata = { ...homeMeta, title: { absolute: "Ipile Earth: Construction Company & Affordable Homes in Nigeria" } };
 
 export default function HomePage() {
   return (

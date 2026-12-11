@@ -9,9 +9,9 @@ export const CONTRACTOR_GUIDE: GuideItem = {
   slug: "how-to-choose-a-building-contractor-in-nigeria",
   short: "Choosing a Contractor",
   title: "How to Choose a Building Contractor in Nigeria, and Keep the Project on Track (2026)",
-  seoTitle: "How to Choose a Building Contractor in Nigeria",
+  seoTitle: "How to Choose a Building Contractor in Nigeria (2026 Guide)",
   seoDescription:
-    "Check a builder’s registration online in minutes, pay by stage, not upfront, and supervise from abroad. What we would tell a first-time builder in 2026.",
+    "Check a building contractor’s COREN or CORBON registration online, compare quotes like for like, pay by stage rather than upfront, and supervise from abroad.",
   heroLines: ["HOW TO CHOOSE A", "BUILDING CONTRACTOR"],
   heroText:
     "Direct labour, a foreman or a registered contractor: how to choose, how to check registration, how to compare quotes and pay, and how to supervise the job, even from abroad.",
@@ -19,6 +19,7 @@ export const CONTRACTOR_GUIDE: GuideItem = {
   imageAlt: "Workers fixing roof tiles on a bungalow under construction while others work below",
   published: "2026-11-29",
   updated: "2026-11-29",
+  cta: "quote",
   blocks: [
     {
       type: "p",

@@ -8,9 +8,9 @@ export const BUILD_GUIDE: GuideItem = {
   slug: "how-to-build-with-interlocking-earth-bricks",
   short: "Build with Interlocking Bricks",
   title: "How to Build with Interlocking Earth Bricks, Step by Step",
-  seoTitle: "How to Build with Interlocking Earth Bricks",
+  seoTitle: "How to Build with Interlocking Earth Bricks: 11 Steps",
   seoDescription:
-    "A step-by-step guide to building with interlocking earth bricks: soil tests, cement dose, curing, foundation, laying, ring beam, services, roof and finishing.",
+    "Build with interlocking earth bricks step by step: soil test, cement dose, curing, foundation, laying, ring beam, roof and finishing, and where you need an engineer.",
   heroLines: ["HOW TO BUILD WITH", "INTERLOCKING EARTH BRICKS"],
   heroText:
     "Eleven steps from soil test to finished wall, with the points where published sources disagree, and where you need an engineer.",
@@ -19,6 +19,7 @@ export const BUILD_GUIDE: GuideItem = {
   published: "2026-11-08",
   updated: "2026-11-08",
   reviewedBy: { name: "Engr. Olaniyan Oluwaseun Wole", credential: "Lead Civil Engineer, COREN Reg. 42,512" },
+  cta: "ceb",
   blocks: [
     {
       type: "p",
@@ -69,7 +70,7 @@ export const BUILD_GUIDE: GuideItem = {
     },
     {
       type: "p",
-      text: "The simple field tests are cheap. Smell a damp sample: a musty or rotten smell means humus, and humus is unsuitable. Rub it between your fingers to judge how sandy or silty it feels. Do a jar test: fill a clear bottle a quarter to a third with soil, add water, shake it hard, and leave it. Coarse sand settles within seconds and silt and clay settle slowly, so you can read the layers after a day. These tests tell you roughly what you have. They do not replace a lab test or, better, a set of trial blocks pressed and crushed before you commit.",
+      text: "The simple field tests are cheap. Smell a damp sample: a musty or rotten smell means humus, and humus is unsuitable. Rub it between your fingers to judge how sandy or silty it feels. Do a jar test: fill a clear bottle a quarter to a third with soil, add water, shake it hard, and leave it. Coarse sand settles within seconds and silt and clay settle slowly, so you can read the layers after a day. These tests tell you roughly what you have. They do not replace a lab test or, better, a set of trial blocks pressed and crushed before you commit. Our article on [soil suitability for compressed earth blocks](/material-intelligence/soil-suitability) goes into more detail.",
     },
     {
       type: "h2",

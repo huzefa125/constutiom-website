@@ -9,9 +9,9 @@ export const APPROVAL_GUIDE: GuideItem = {
   slug: "building-approval-in-nigeria",
   short: "Building Approval in Nigeria",
   title: "Building Approval in Nigeria: Process, Documents, Cost and Timelines (2026)",
-  seoTitle: "Building Approval in Nigeria (2026 Guide)",
+  seoTitle: "Building Approval in Nigeria 2026: Documents, Fees & Timeline",
   seoDescription:
-    "Lagos moved every planning permit online in April 2026. What Abuja, Lagos, Ogun and Cross River ask for, real timelines, and what drives the fee.",
+    "Who issues building permits in Abuja, Lagos, Ogun and Cross River, the documents you need, how fees are set and real timelines. Lagos went online in April 2026.",
   heroLines: ["BUILDING APPROVAL", "IN NIGERIA"],
   heroText:
     "Who issues a building permit in Abuja, Lagos, Ogun and Cross River, the documents you need, how fees are worked out, how long it really takes, and what happens if you build without one.",
@@ -19,6 +19,7 @@ export const APPROVAL_GUIDE: GuideItem = {
   imageAlt: "Builders on timber scaffolding working at roof level on a brick bungalow under construction",
   published: "2026-11-29",
   updated: "2026-11-29",
+  cta: "project",
   blocks: [
     {
       type: "p",

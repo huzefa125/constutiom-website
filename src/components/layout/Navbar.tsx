@@ -77,6 +77,9 @@ export function Navbar() {
               <Link href="/guides" className="optik-navigation">
                 Guides
               </Link>
+              <Link href="/construction-tools" className="optik-navigation">
+                Tools
+              </Link>
               <Link href="/contact" className="optik-navigation">
                 Contact
               </Link>
@@ -207,6 +210,13 @@ export function Navbar() {
                   className="font-medium text-base text-neutral-800 hover:text-[#800020]"
                 >
                   Guides
+                </Link>
+                <Link
+                  href="/construction-tools"
+                  onClick={() => setMobileOpen(false)}
+                  className="font-medium text-base text-neutral-800 hover:text-[#800020]"
+                >
+                  Construction tools
                 </Link>
                 <Link
                   href="/contact"

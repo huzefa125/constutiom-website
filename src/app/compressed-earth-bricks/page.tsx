@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Cta } from "@/components/sections/Cta";
+import { EnquiryCta } from "@/components/sections/EnquiryCta";
 import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
 import { SectionHeading } from "@/components/sections/services/SectionHeading";
 import { ServiceFaq } from "@/components/sections/services/ServiceFaq";
@@ -84,8 +85,8 @@ export default function CompressedEarthBricksPage() {
         description="Our signature product: interlocking earth bricks made from local laterite soil, which cut walling cost by 30–40% per unit."
         image={IMAGE}
         imageAlt="Compressed Earth Bricks being cured on site by the Ipile Earth Synergy crew"
-        ctaLabel="REQUEST A QUOTE"
-        ctaHref="/contact#contact-form"
+        ctaLabel="ENQUIRE ABOUT EARTH BRICKS"
+        ctaHref="/contact?enquiry=ceb#contact-form"
         crumbs={[{ name: "Home", href: "/" }, { name: "Compressed Earth Bricks" }]}
       />
 
@@ -141,6 +142,7 @@ export default function CompressedEarthBricksPage() {
         </div>
       </section>
 
+      <EnquiryCta type="ceb" context="Compressed Earth Bricks" />
       <ServiceFaq items={FAQS} />
 
       <RelatedLinks
@@ -150,6 +152,8 @@ export default function CompressedEarthBricksPage() {
           { href: "/services/construction", title: "Building construction", text: "Our crews build with CEB from foundation to handover." },
           { href: "/guides/compressed-earth-bricks-vs-sandcrete-vs-burnt-bricks", title: "Earth bricks vs sandcrete vs burnt bricks", text: "Strength, cost, speed and thermal performance compared, with sources." },
           { href: "/guides/how-to-build-with-interlocking-earth-bricks", title: "How to build with interlocking bricks", text: "A step-by-step guide from soil test to finished wall." },
+          { href: "/material-intelligence/soil-suitability", title: "Soil for earth blocks", text: "Which soils make good compressed earth blocks, and how to test yours." },
+          { href: "/material-intelligence/block-strength-testing", title: "Testing block strength", text: "What strength a block should have and how it is tested." },
         ]}
       />
 

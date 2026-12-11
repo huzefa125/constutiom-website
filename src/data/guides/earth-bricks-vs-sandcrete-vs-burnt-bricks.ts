@@ -8,7 +8,7 @@ export const BRICKS_GUIDE: GuideItem = {
   slug: "compressed-earth-bricks-vs-sandcrete-vs-burnt-bricks",
   short: "Earth vs Sandcrete vs Burnt Bricks",
   title: "Compressed Earth Bricks vs Sandcrete Blocks vs Burnt Bricks",
-  seoTitle: "Earth Bricks vs Sandcrete vs Burnt Bricks",
+  seoTitle: "Compressed Earth Bricks vs Sandcrete vs Burnt Bricks",
   seoDescription:
     "Compare compressed earth bricks, sandcrete blocks and burnt clay bricks in Nigeria on strength, cost, build time and thermal performance, with sources.",
   heroLines: ["COMPRESSED EARTH BRICKS VS", "SANDCRETE VS BURNT BRICKS"],
@@ -19,6 +19,7 @@ export const BRICKS_GUIDE: GuideItem = {
   published: "2026-11-08",
   updated: "2026-11-08",
   reviewedBy: { name: "Engr. Olaniyan Oluwaseun Wole", credential: "Lead Civil Engineer, COREN Reg. 42,512" },
+  cta: "ceb",
   blocks: [
     {
       type: "p",
@@ -324,6 +325,11 @@ export const BRICKS_GUIDE: GuideItem = {
     },
   ],
   related: [
+    {
+      href: "/material-intelligence/block-strength-testing",
+      title: "How to test block strength",
+      text: "Minimum strengths, laboratory tests and site checks for sandcrete and earth blocks.",
+    },
     {
       href: "/guides/cost-of-building-a-house-in-nigeria",
       title: "Cost of building a house in Nigeria",

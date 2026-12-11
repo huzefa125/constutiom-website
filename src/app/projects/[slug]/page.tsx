@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Cta } from "@/components/sections/Cta";
+import { EnquiryCta } from "@/components/sections/EnquiryCta";
 import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
 import { SectionHeading } from "@/components/sections/services/SectionHeading";
 import { ServiceHero } from "@/components/sections/services/ServiceHero";
@@ -68,8 +69,8 @@ export default async function ProjectPage({ params }: Props) {
         description={project.location}
         image={project.image}
         imageAlt={`${project.name}, ${project.location}`}
-        ctaLabel="REQUEST A QUOTE"
-        ctaHref="/contact#contact-form"
+        ctaLabel="DISCUSS A PROJECT"
+        ctaHref="/contact?enquiry=project#contact-form"
         crumbs={[{ name: "Home", href: "/" }, { name: "Projects", href: "/projects" }, { name: project.name }]}
       />
 
@@ -121,6 +122,8 @@ export default async function ProjectPage({ params }: Props) {
           </ul>
         </div>
       </section>
+
+      <EnquiryCta type="project" context={project.name} />
 
       <RelatedLinks
         heading="Services, locations and projects"

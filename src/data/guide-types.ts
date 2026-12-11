@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/sections/services/ServiceFaq";
+import type { EnquiryType } from "@/components/sections/EnquiryCta";
 
 /**
  * Text supports inline links written as [label](/path) or [label](https://...).
@@ -40,4 +41,8 @@ export interface GuideItem {
   faqs: FaqItem[];
   sources: GuideSource[];
   related: { href: string; title: string; text: string }[];
+  /** Replaces the default "checked on <updated>" line above the sources, when the check date differs. */
+  sourcesNote?: string;
+  /** Which enquiry the guide's call to action asks for. Defaults to a construction quotation. */
+  cta?: EnquiryType;
 }

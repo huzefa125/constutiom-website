@@ -9,9 +9,9 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
   slug: "price-of-blocks-in-nigeria",
   short: "Price of Blocks in Nigeria",
   title: "How Much Is a Building Block in Nigeria in 2026?",
-  seoTitle: "Price of Blocks in Nigeria 2026: 6 & 9-Inch Prices",
+  seoTitle: "How Much Is a Block in Nigeria? 6 & 9-Inch Prices (2026)",
   seoDescription:
-    "A 9-inch block costs about ₦650–₦1,400 and a 6-inch block ₦450–₦1,000 in 2026. Dated prices by city, hollow vs solid, and how many a house needs.",
+    "9-inch block: ₦650–₦1,400. 6-inch: ₦450–₦1,000. Latest: ₦1,000 and ₦850 in Lagos, ₦800 and ₦650 in Kano (Nov 2026). Plus blocks per m² and per house.",
   heroLines: ["HOW MUCH IS A BLOCK", "IN NIGERIA IN 2026?"],
   heroText:
     "Current prices for 6-inch and 9-inch sandcrete blocks, how many you need, what a wall really costs, and why the cheapest block can cost you more.",
@@ -20,6 +20,7 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
   published: "2026-11-22",
   updated: "2026-11-22",
   reviewedBy: { name: "Engr. Olaniyan Oluwaseun Wole", credential: "Lead Civil Engineer, COREN Reg. 42,512" },
+  cta: "boq",
   blocks: [
     {
       type: "p",
@@ -44,7 +45,7 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
     {
       type: "h2",
       id: "how-much",
-      text: "How much is a block in Nigeria in 2026?",
+      text: "How much is a block in Nigeria today (2026)?",
       answer:
         "A 9-inch hollow sandcrete block costs about ₦650 to ₦1,400 in 2026, and a 6-inch block about ₦450 to ₦1,000, depending on city, supplier and quality. The most recent figure we found, from 20 November 2026, puts a 9-inch block at ₦1,000 and a 6-inch block at ₦850 in Lagos.",
     },
@@ -64,6 +65,24 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
     {
       type: "p",
       text: "Two things are worth saying about this table. First, even one publisher gives figures that disagree: Nigeria Building Cost quotes ₦666 for a Lagos 9-inch block in June and ₦950 – ₦1,400 in February. The likely reason is that one figure is a bare yard price and the other includes more, but neither page says. Second, one property blog, Ownkey (July 2026), lists a 9-inch block at ₦120 – ₦200. That is far below every other 2026 source, so we have not used it. Ownkey’s other figures are used in our [cost of building a house guide](/guides/cost-of-building-a-house-in-nigeria).",
+    },
+    {
+      type: "h2",
+      id: "nine-inch-price",
+      text: "How much is a 9-inch block in Nigeria today?",
+      answer:
+        "The latest figure we found puts a 9-inch (225mm) hollow sandcrete block at ₦1,000 in Lagos and ₦800 in Kano (PlanLab, 20 November 2026). Across the 2026 sources the range is about ₦650 to ₦1,400 a block at the yard, before delivery. Abuja figures ran from ₦663 (June) to ₦850–₦1,250 (February).",
+    },
+    {
+      type: "h2",
+      id: "six-inch-price",
+      text: "How much is a 6-inch block in Nigeria today?",
+      answer:
+        "A 6-inch (150mm) hollow sandcrete block costs about ₦450 to ₦1,000 in 2026. PlanLab put it at ₦850 in Lagos and ₦650 in Kano on 20 November 2026. Marketplace.ng gave ₦450 to ₦550 in August, and Nigeria Building Cost quoted ₦630–₦900 in Abuja and ₦550–₦800 in Ibadan and Enugu in February.",
+    },
+    {
+      type: "p",
+      text: "No one publishes a daily national block price, so a figure for “today” is always the most recent dated figure plus a phone call to your yard. Each price above shows the date it was published. Prices for the same block can differ by ₦100 to ₦200 between yards in one city, so the quickest way to today’s price is to ask two or three yards near your site for a written quote that includes delivery. If you also need to know how many blocks your plan takes, a [bill of quantities](/contact?enquiry=boq#contact-form) gives you the count and the cost together.",
     },
     {
       type: "h2",
@@ -128,7 +147,7 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
     },
     {
       type: "p",
-      text: "To work out your own count, add up the length of every wall, multiply by the wall height to get the area, subtract doors and windows, and multiply by ten. Do this separately for 9-inch and 6-inch walls. Then add 5–8% for broken blocks and cutting. A quantity surveyor will do this from your drawings as part of a bill of quantities, which is more reliable than any rule of thumb. For what the blocks mean for the whole house, see our guide to the [cost of building a house in Nigeria](/guides/cost-of-building-a-house-in-nigeria), and if your budget is fixed, [what ₦20 million can build](/guides/build-a-house-under-20-million-naira-nigeria).",
+      text: "To work out your own count, use our free [block calculator](/construction-tools/block-calculator), or do it by hand: add up the length of every wall, multiply by the wall height to get the area, subtract doors and windows, and multiply by ten. Do this separately for 9-inch and 6-inch walls. Then add 5–8% for broken blocks and cutting. A quantity surveyor will do this from your drawings as part of a bill of quantities, which is more reliable than any rule of thumb. For what the blocks mean for the whole house, see our guide to the [cost of building a house in Nigeria](/guides/cost-of-building-a-house-in-nigeria), and if your budget is fixed, [what ₦20 million can build](/guides/build-a-house-under-20-million-naira-nigeria).",
     },
     {
       type: "h2",
@@ -171,7 +190,7 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
     },
     {
       type: "p",
-      text: "Cheap blocks are usually cheap because they contain less cement. The 2025 study in Kaura District, Abuja, measured 28-day strengths between 1.19 and 3.06 N/mm², and none of the factories used the mix the standard calls for. Before you buy in bulk, visit the yard, look at how blocks are cured, and ask for compressive strength test results. A simple field check is to drop a block from waist height onto firm ground: a well-made, cured block should not shatter. It is not a substitute for a lab test, but it will catch the worst.",
+      text: "Cheap blocks are usually cheap because they contain less cement. The 2025 study in Kaura District, Abuja, measured 28-day strengths between 1.19 and 3.06 N/mm², and none of the factories used the mix the standard calls for. Before you buy in bulk, visit the yard, look at how blocks are cured, and ask for compressive strength test results. A simple field check is to drop a block from waist height onto firm ground: a well-made, cured block should not shatter. It is not a substitute for a lab test, but it will catch the worst. Our article on [how to test block strength](/material-intelligence/block-strength-testing) explains what a laboratory test involves and what to ask a yard.",
     },
     {
       type: "h2",
@@ -222,6 +241,10 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
     {
       q: "What is the price of a 6-inch block in Nigeria?",
       a: "About ₦450 to ₦1,000 in 2026, depending on city and supplier. PlanLab put it at ₦850 in Lagos and ₦650 in Kano on 20 November 2026. Marketplace.ng gave ₦450 to ₦550 for a 6-inch vibrated block in August 2026.",
+    },
+    {
+      q: "How much is a 9-inch block in Abuja?",
+      a: "Nigeria Building Cost put a 9-inch hollow block in Abuja at ₦663 in June 2026, and at ₦850 to ₦1,250 in February 2026. The two figures come from the same publisher and neither states a method, so get written quotes from yards near your site.",
     },
     {
       q: "How many blocks are in one square metre?",

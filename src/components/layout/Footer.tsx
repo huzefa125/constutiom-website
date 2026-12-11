@@ -69,6 +69,16 @@ export function Footer() {
                   </li>
                 ))}
                 <li>
+                  <Link href="/material-intelligence" className={linkClass}>
+                    Material intelligence
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/construction-tools" className={linkClass}>
+                    Construction calculators
+                  </Link>
+                </li>
+                <li>
                   <Link href="/guides" className={linkClass}>
                     All building guides
                   </Link>

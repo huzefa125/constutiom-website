@@ -9,6 +9,7 @@ import { PROJECTS_DATA, projectPath } from "@/data/projects";
 import { getGuideBySlug } from "@/data/guides";
 import { SERVICE_CONTENT } from "@/data/service-content";
 import { Cta } from "@/components/sections/Cta";
+import { EnquiryCta } from "@/components/sections/EnquiryCta";
 import { RelatedLinks, type RelatedLink } from "@/components/sections/services/RelatedLinks";
 import { SectionHeading } from "@/components/sections/services/SectionHeading";
 import { ServiceDetails } from "@/components/sections/services/ServiceDetails";
@@ -92,7 +93,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         image={service.image}
         imageAlt={service.imageAlt}
         ctaLabel="REQUEST A QUOTE"
-        ctaHref="/contact#contact-form"
+        ctaHref="/contact?enquiry=quote#contact-form"
         crumbs={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }, { name: service.title }]}
       >
         <HeroContactNumbers />
@@ -189,6 +190,8 @@ export default async function ServiceDetailPage({ params }: Props) {
       <ServicesDelivery eyebrow="How we work" steps={service.process} answer={content.processAnswer}>
         How does {service.title} <span className="text-[#800020]">work</span>?
       </ServicesDelivery>
+
+      <EnquiryCta type={service.id === "construction" || service.id === "structural-design" ? "boq" : "quote"} context={service.title} />
 
       <ServiceFaq
         items={[

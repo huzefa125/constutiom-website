@@ -74,6 +74,14 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         a: "A planning officer, quantity surveyor and site engineer are assigned to your contract. Periodic progress reports include cost control charts, so you can see financial status against work done.",
       },
       {
+        q: "Can you prepare a bill of quantities for my building?",
+        a: "Yes. For builds we construct, our quantity surveyor prices your drawings item by item, so you can see the cost of blocks, cement, roofing, finishes and labour before work starts, and compare it like for like with other builders.",
+      },
+      {
+        q: "How do I request a construction quotation?",
+        a: "Send your plan or a short description of the building, its location and your budget through the contact form or on WhatsApp. If you have no drawings yet, our structural design team can prepare them.",
+      },
+      {
         q: "Who supervises the work on site?",
         a: "Projects are led by our Project Manager and Lead Civil Engineer, a COREN-registered engineer with nearly two decades of experience, supported by section engineers who report on progress regularly.",
       },

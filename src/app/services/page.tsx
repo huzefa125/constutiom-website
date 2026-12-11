@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SERVICES_DATA } from "@/data/services";
 import { Cta } from "@/components/sections/Cta";
+import { EnquiryCta } from "@/components/sections/EnquiryCta";
 import { SectionHeading } from "@/components/sections/services/SectionHeading";
 import { ServiceFaq, SHARED_FAQS } from "@/components/sections/services/ServiceFaq";
 import { ServiceHero } from "@/components/sections/services/ServiceHero";
@@ -14,9 +15,9 @@ import { StickyCard002 } from "@/components/ui/skiper-ui/skiper17";
 import { breadcrumbSchema, itemListSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Construction & Building Services in Nigeria",
+  title: "Building & Construction Services in Nigeria",
   description:
-    "Low-cost construction in Nigeria: homes and estates in Compressed Earth Brick, structural design, building maintenance, facility management and materials supply.",
+    "Construction services in Nigeria from one accountable contractor: homes, estates and civil works, structural design, maintenance and materials supply.",
   path: "/services",
   image: "/images/service-photos/services-hero.webp",
   keywords: [
@@ -93,6 +94,7 @@ export default function ServicesPage() {
       <ServicesCeb />
       <ServicesDelivery />
       <ServicesProjects />
+      <EnquiryCta type="quote" context="Services" />
       <ServiceFaq items={SHARED_FAQS} />
       <Cta />
     </div>

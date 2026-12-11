@@ -8,9 +8,9 @@ export const COST_GUIDE: GuideItem = {
   slug: "cost-of-building-a-house-in-nigeria",
   short: "Cost of Building a House",
   title: "Cost of Building a House in Nigeria (2026)",
-  seoTitle: "Cost of Building a House in Nigeria 2026: Full Breakdown",
+  seoTitle: "Cost of Building a House in Nigeria (2026): 2, 3 & 4-Bedroom",
   seoDescription:
-    "How much to build a house in Nigeria in 2026: a 3-bedroom from about ₦11m excluding land. Cost per m², foundation-to-finishes breakdown and city differences.",
+    "How much to build a house in Nigeria in 2026 (excl. land): 2-bed ₦20–40m, 3-bed ₦11–60m+, ₦65k–₦220k per m². Sourced figures and a full cost breakdown.",
   heroLines: ["COST OF BUILDING", "A HOUSE IN NIGERIA"],
   heroText:
     "Published 2026 price ranges, cost per square metre, where the money goes, and a worked example of what earth bricks can save.",
@@ -19,6 +19,7 @@ export const COST_GUIDE: GuideItem = {
   published: "2026-11-08",
   updated: "2026-11-22",
   reviewedBy: { name: "Engr. Olaniyan Oluwaseun Wole", credential: "Lead Civil Engineer, COREN Reg. 42,512" },
+  cta: "boq",
   blocks: [
     {
       type: "p",
@@ -137,9 +138,9 @@ export const COST_GUIDE: GuideItem = {
     {
       type: "h2",
       id: "price-changes",
-      text: "How fast are building material prices rising?",
+      text: "What do building materials cost in Nigeria in 2026?",
       answer:
-        "Quickly. Ownkey reports a 50kg bag of cement at ₦9,000–12,500 in the second quarter of 2026, against ₦4,500–5,500 in 2024. Nairametrics reported a 20% rise in construction costs between December 2025 and May 2026, and 10–16mm steel rods up by as much as 210% from 2023 to 2025.",
+        "A 50kg bag of cement is ₦9,000–13,000 in 2026 sources, and PlanLab put it at ₦13,200 in Lagos on 22 November 2026, against ₦4,500–5,500 in 2024. A 9-inch block costs about ₦650–₦1,400. Steel rods rose by as much as 210% from 2023 to 2025, and construction costs rose 20% in five months to May 2026.",
     },
     {
       type: "table",
@@ -148,6 +149,9 @@ export const COST_GUIDE: GuideItem = {
       rows: [
         ["Cement, 50kg bag", "₦9,000 – ₦12,500 (2024: ₦4,500 – ₦5,500)", "Ownkey, 30 July 2026"],
         ["Cement, 50kg bag", "₦9,000 – ₦13,000", "Legit.ng, 26 August 2026"],
+        ["Cement, 50kg bag", "₦13,200 in Lagos, ₦10,450 in Kano", "PlanLab, 22 November 2026"],
+        ["9-inch hollow sandcrete block", "₦1,000 in Lagos, ₦800 in Kano (2026 range ₦650 – ₦1,400)", "PlanLab, 20 November 2026; range from our block price guide"],
+        ["6-inch hollow sandcrete block", "₦850 in Lagos, ₦650 in Kano (2026 range ₦450 – ₦1,000)", "PlanLab, 20 November 2026; range from our block price guide"],
         ["Construction cost change", "Up 20%, December 2025 to May 2026, averaged across six African markets", "Fortren & Company report, via Nairametrics, 1 June 2026"],
         ["Steel rod prices, 10–16mm", "Up by as much as 210%, 2023 to 2025", "Nairametrics, 21 October 2025"],
       ],
@@ -265,10 +269,10 @@ export const COST_GUIDE: GuideItem = {
       type: "ol",
       items: [
         "Fix your floor area and finish level. Write down what is in and what is out, including kitchen, ceilings and fencing.",
-        "Multiply the area by a current per-square-metre rate for your level, and treat the result as a first estimate.",
+        "Multiply the area by a current per-square-metre rate for your level, and treat the result as a first estimate. Our [floor area calculator](/construction-tools/floor-area-calculator) adds up the rooms for you.",
         "Add services, external works, professional fees and a contingency of at least 10%.",
         "Ask two or three builders for a written bill of quantities for the same plan, so you compare identical scope.",
-        "Check blocks and cement against current quotes, and ask for strength test results on the blocks.",
+        "Check blocks and cement against current quotes, and ask for strength test results on the blocks. The [block calculator](/construction-tools/block-calculator) and [concrete estimator](/construction-tools/concrete-estimator) give you quantities to price.",
         "Decide the build in phases, so you buy materials close to when you use them.",
       ],
     },
@@ -301,6 +305,11 @@ export const COST_GUIDE: GuideItem = {
   ],
   sources: [
     {
+      name: "PlanLab: construction material prices for Nigeria",
+      url: "https://www.planlab.com.ng/ai-pro/prices",
+      note: "Construction pricing tool, prices as of 22 November 2026 (blocks updated 20 November 2026). Cement and block prices for Lagos and Kano.",
+    },
+    {
       name: "Legit.ng: How much it costs to build a 2-bedroom house in Nigeria (2026)",
       url: "https://www.legit.ng/business-economy/industry/1727359-how-costs-build-a-2-bedroom-house-nigeria-2026/",
       note: "News article, 26 August 2026. Two-bedroom range, cost breakdown by trade, cement price and labour share.",
@@ -323,7 +332,7 @@ export const COST_GUIDE: GuideItem = {
     {
       name: "Aboki Forex: Cost of building a single-storey house in Nigeria (2026)",
       url: "https://abokiforex.app/show-news/1729821-cost-building-a-single-storey-house-nigeria-2026",
-      note: "News site, 9 September 2026. A single-storey example with 15% contractor profit and a 10% contingency, with supervision and external works listed in naira. Weak source, used only for those cost items.",
+      note: "News site, 9 September 2026. A single-storey example with 15% contractor profit and a 10% contingency, with supervision and external works listed in naira. Weak source, used only for those cost items. The page returned “not found” when we re-checked it on 11 December 2026.",
     },
     {
       name: "Nairametrics: Nigeria’s construction sector hit by 20% cost increase in five months",

@@ -4,6 +4,18 @@ import * as React from "react";
 import Image from "next/image";
 import { OpenPopupButton } from "@/components/ui/TimedPopupForm";
 
+/** Values for `?enquiry=` set by EnquiryCta links. The label is sent as the project type. */
+const ENQUIRY_OPTIONS: { value: string; label: string }[] = [
+  { value: "quote", label: "Construction quotation" },
+  { value: "boq", label: "Bill of quantities" },
+  { value: "ceb", label: "Compressed Earth Bricks" },
+  { value: "project", label: "Discuss a building project" },
+  { value: "maintenance", label: "Building maintenance or renovation" },
+  { value: "other", label: "Something else" },
+];
+
+const noopSubscribe = () => () => {};
+
 export function ContactFormSection() {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [isSubmitted, setIsSubmitted] = React.useState(false);
@@ -11,11 +23,22 @@ export function ContactFormSection() {
     name: "",
     email: "",
     phone: "",
+    enquiry: "",
     comment: "",
   });
 
+  // Pre-select the enquiry type from the link the visitor followed (`?enquiry=boq`). The server snapshot is
+  // null, so the prerendered page stays static and the value appears after hydration.
+  const urlEnquiry = React.useSyncExternalStore(
+    noopSubscribe,
+    () => new URLSearchParams(window.location.search).get("enquiry"),
+    () => null,
+  );
+  const enquiry =
+    formData.enquiry || (urlEnquiry && ENQUIRY_OPTIONS.some((o) => o.value === urlEnquiry) ? urlEnquiry : "quote");
+
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     setFormData({
       ...formData,
@@ -33,7 +56,14 @@ export function ContactFormSection() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, source: "Contact page form" }),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          comment: formData.comment,
+          projectType: ENQUIRY_OPTIONS.find((o) => o.value === enquiry)?.label,
+          source: "Contact page form",
+        }),
       });
       if (!res.ok) throw new Error();
       setIsSubmitted(true);
@@ -53,7 +83,6 @@ export function ContactFormSection() {
           alt="Modern curved luxury architectural villa with circular glass swimming pool at sunset"
           width={2880}
           height={1564}
-          priority
           sizes="100vw"
           className="w-full h-auto block"
         />
@@ -104,7 +133,7 @@ export function ContactFormSection() {
                 type="button"
                 onClick={() => {
                   setIsSubmitted(false);
-                  setFormData({ name: "", email: "", phone: "", comment: "" });
+                  setFormData((prev) => ({ ...prev, name: "", email: "", phone: "", comment: "" }));
                 }}
                 className="mt-6 font-[Urbanist] text-xs uppercase tracking-widest text-[#FCC995] underline hover:text-white transition-colors cursor-pointer"
               >
@@ -119,6 +148,8 @@ export function ContactFormSection() {
                   type="text"
                   name="name"
                   id="name"
+                  aria-label="Full name"
+                  autoComplete="name"
                   required
                   value={formData.name}
                   onChange={handleChange}
@@ -133,6 +164,8 @@ export function ContactFormSection() {
                   type="email"
                   name="email"
                   id="email"
+                  aria-label="Email"
+                  autoComplete="email"
                   required
                   value={formData.email}
                   onChange={handleChange}
@@ -147,6 +180,8 @@ export function ContactFormSection() {
                   type="tel"
                   name="phone"
                   id="phone"
+                  aria-label="Phone number"
+                  autoComplete="tel"
                   required
                   value={formData.phone}
                   onChange={handleChange}
@@ -155,16 +190,37 @@ export function ContactFormSection() {
                 />
               </div>
 
-              {/* Field 4: Your comment */}
+              {/* Field 4: Enquiry type */}
+              <div className="flex flex-col">
+                <label htmlFor="enquiry" className="mb-1 font-[Urbanist] text-xs font-semibold uppercase tracking-wider text-black/60">
+                  What do you need?
+                </label>
+                <select
+                  name="enquiry"
+                  id="enquiry"
+                  value={enquiry}
+                  onChange={handleChange}
+                  className="w-full cursor-pointer bg-transparent border-b border-black text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px]"
+                >
+                  {ENQUIRY_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Field 5: Your comment */}
               <div className="flex flex-col">
                 <textarea
                   name="comment"
                   id="comment"
+                  aria-label="Your project"
                   required
                   rows={3}
                   value={formData.comment}
                   onChange={handleChange}
-                  placeholder="Your comment *"
+                  placeholder="Your project: location, size, budget or plan *"
                   className="w-full bg-transparent border-b border-black text-black placeholder:text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px] resize-y min-h-[80px]"
                 />
               </div>

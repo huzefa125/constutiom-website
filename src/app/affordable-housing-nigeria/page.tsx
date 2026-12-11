@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Cta } from "@/components/sections/Cta";
+import { EnquiryCta } from "@/components/sections/EnquiryCta";
 import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
 import { SectionHeading } from "@/components/sections/services/SectionHeading";
 import { ServiceFaq } from "@/components/sections/services/ServiceFaq";
@@ -100,7 +101,7 @@ export default function AffordableHousingPage() {
         image={IMAGE}
         imageAlt="Aerial view of an affordable housing estate built by Ipile Earth Synergy in Nigeria"
         ctaLabel="REQUEST A QUOTE"
-        ctaHref="/contact#contact-form"
+        ctaHref="/contact?enquiry=quote#contact-form"
         crumbs={[{ name: "Home", href: "/" }, { name: "Affordable Housing in Nigeria" }]}
       />
 
@@ -216,6 +217,7 @@ export default function AffordableHousingPage() {
         </div>
       </section>
 
+      <EnquiryCta type="quote" context="Affordable housing" />
       <ServiceFaq items={FAQS} />
 
       <RelatedLinks

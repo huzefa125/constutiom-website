@@ -19,6 +19,7 @@ export const PLANNING_GUIDE: GuideItem = {
   imageAlt: "A house under construction with earth-brick walls at lintel level and a concrete window surround in place",
   published: "2026-11-29",
   updated: "2026-11-29",
+  cta: "boq",
   blocks: [
     {
       type: "p",

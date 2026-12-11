@@ -8,7 +8,7 @@ export const BUDGET_GUIDE: GuideItem = {
   slug: "build-a-house-under-20-million-naira-nigeria",
   short: "House Under ₦20 Million",
   title: "Can ₦20 Million Build a House in Nigeria in 2026?",
-  seoTitle: "Can ₦20 Million Build a House in Nigeria in 2026?",
+  seoTitle: "Can ₦20 Million Build a House in Nigeria or Lagos? (2026)",
   seoDescription:
     "Yes, with a small plan: about 70–100 m² at standard finish, excluding land. What ₦10m, ₦15m and ₦20m build in 2026, in Lagos and elsewhere, and what to cut.",
   heroLines: ["CAN ₦20 MILLION BUILD", "A HOUSE IN NIGERIA?"],
@@ -19,6 +19,7 @@ export const BUDGET_GUIDE: GuideItem = {
   published: "2026-11-22",
   updated: "2026-11-22",
   reviewedBy: { name: "Engr. Olaniyan Oluwaseun Wole", credential: "Lead Civil Engineer, COREN Reg. 42,512" },
+  cta: "quote",
   blocks: [
     {
       type: "p",

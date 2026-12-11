@@ -14,14 +14,19 @@ interface PageMetaInput {
   keywords?: string[];
   /** Set for guides and articles: switches Open Graph to the article type and adds dates. */
   article?: { published: string; modified: string };
+  /**
+   * Use the title as written, without the " | Ipile Earth" suffix. Google shows the site name
+   * separately, so long keyword titles (guides) keep their full text in results.
+   */
+  absoluteTitle?: boolean;
 }
 
 /** Per-page metadata with canonical URL, Open Graph and Twitter card. */
-export function pageMetadata({ title, description, path, image = DEFAULT_OG_IMAGE, keywords, article }: PageMetaInput): Metadata {
+export function pageMetadata({ title, description, path, image = DEFAULT_OG_IMAGE, keywords, article, absoluteTitle }: PageMetaInput): Metadata {
   const url = `${SITE_URL}${path}`;
-  const fullTitle = `${title} | ${TITLE_SUFFIX}`;
+  const fullTitle = absoluteTitle ? title : `${title} | ${TITLE_SUFFIX}`;
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     keywords,
     alternates: { canonical: path },

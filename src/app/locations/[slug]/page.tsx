@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cta } from "@/components/sections/Cta";
+import { EnquiryCta } from "@/components/sections/EnquiryCta";
 import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
 import { SectionHeading } from "@/components/sections/services/SectionHeading";
 import { ServiceFaq } from "@/components/sections/services/ServiceFaq";
@@ -48,6 +49,7 @@ export default async function LocationPage({ params }: Props) {
         data={[
           breadcrumbSchema([
             { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
             { name: location.place, path },
           ]),
           {
@@ -69,7 +71,7 @@ export default async function LocationPage({ params }: Props) {
         image={location.image}
         imageAlt={location.imageAlt}
         ctaLabel="REQUEST A QUOTE"
-        ctaHref="/contact#contact-form"
+        ctaHref="/contact?enquiry=quote#contact-form"
         crumbs={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }, { name: location.place }]}
       />
 
@@ -127,6 +129,7 @@ export default async function LocationPage({ params }: Props) {
         </section>
       )}
 
+      <EnquiryCta type="quote" context={`Construction in ${location.place}`} />
       <ServiceFaq items={location.faqs} />
 
       <RelatedLinks
