@@ -252,3 +252,59 @@ export function calculateRoof(input: RoofInput) {
 
 /** Pitch in degrees from a rise and run, e.g. 1 in 4. */
 export const pitchFromRiseRun = (rise: number, run: number) => round((Math.atan(rise / run) * 180) / Math.PI, 1);
+
+/* ---------- House cost ---------- */
+
+export type FinishLevel = "basic" | "standard" | "premium";
+
+/**
+ * Structure and finishes per square metre, Lagos, Q2 2026 (Ownkey, 30 July 2026), as quoted in the cost guide.
+ * Premium has no published top, so `max` is the lowest figure the source gives for "and above".
+ * Re-check these with the cost guide and change `HOUSE_RATES_SOURCE` when they are updated.
+ */
+export const HOUSE_RATES: Record<FinishLevel, { min: number; max: number; openTop?: boolean }> = {
+  basic: { min: 65_000, max: 90_000 },
+  standard: { min: 95_000, max: 140_000 },
+  premium: { min: 160_000, max: 220_000, openTop: true },
+};
+export const HOUSE_RATES_SOURCE = "Ownkey, Lagos, Q2 2026 (published 30 July 2026)";
+
+/**
+ * Shares of a whole-house budget by stage, from Legit.ng's August 2026 two-bedroom breakdown
+ * (our arithmetic from the midpoints of its ranges, as shown in the cost guide). They add up to 100%.
+ */
+export const STAGE_SHARES: { stage: string; share: number }[] = [
+  { stage: "Foundation and substructure", share: 0.15 },
+  { stage: "Blockwork and structure", share: 0.2 },
+  { stage: "Roofing", share: 0.125 },
+  { stage: "Doors and windows", share: 0.08 },
+  { stage: "Electrical and plumbing", share: 0.1 },
+  { stage: "Tiling and ceilings", share: 0.1 },
+  { stage: "Painting", share: 0.075 },
+  { stage: "Kitchen, sanitary and other", share: 0.17 },
+];
+
+export interface HouseCostInput {
+  area: number;
+  finish: FinishLevel;
+}
+
+export function validateHouseCost(input: HouseCostInput): string[] {
+  const errors: string[] = [];
+  if (!isPositive(input.area)) errors.push("Enter the floor area in square metres.");
+  else if (input.area > 5000) errors.push("Floor area looks too large for one house. Check the figure is in square metres.");
+  return errors;
+}
+
+/**
+ * Structure and finishes = area × published rate. Everything outside those rates (roofing, services, kitchens,
+ * external works, contingency, the builder's margin) is taken as roughly the same again, which is the rule of thumb
+ * stated in the 20-million guide, so the whole house is about twice structure and finishes, excluding land.
+ */
+export function calculateHouseCost({ area, finish }: HouseCostInput) {
+  const rate = HOUSE_RATES[finish];
+  const structure = { min: area * rate.min, max: area * rate.max };
+  const whole = { min: structure.min * 2, max: structure.max * 2 };
+  const stages = STAGE_SHARES.map((s) => ({ stage: s.stage, share: s.share, min: whole.min * s.share, max: whole.max * s.share }));
+  return { rate, structure, whole, stages, openTop: Boolean(rate.openTop) };
+}

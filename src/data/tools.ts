@@ -219,6 +219,54 @@ export const TOOLS_DATA: ToolItem[] = [
     cta: "quote",
     updated: "2026-12-11",
   },
+  {
+    slug: "house-cost-calculator",
+    short: "House cost calculator",
+    seoTitle: "House Construction Cost Calculator Nigeria (2026)",
+    seoDescription:
+      "Free building cost calculator for Nigeria. Enter your floor area and finish to get a 2026 naira range, a cost by stage, and US dollars at your own rate.",
+    heroLines: ["HOUSE BUILDING COST", "CALCULATOR"],
+    heroText:
+      "A first estimate of what your house will cost to build in Nigeria, from its floor area and finish level, split by stage, in naira and in US dollars.",
+    summary: "A 2026 naira range for your house from its floor area and finish, split by stage.",
+    question: "How much will my house cost to build?",
+    answer:
+      "Multiply your floor area by a published rate for structure and finishes: ₦65,000–90,000 per m² basic, ₦95,000–140,000 standard and ₦160,000–220,000 or more premium (Ownkey, Lagos, Q2 2026). Roofing, services, kitchens and external works cost about as much again, so double it for a rough whole-house figure, excluding land.",
+    method: [
+      "**Structure and finishes.** Floor area × the published rate for your finish level, low and high.",
+      "**Whole house.** Structure and finishes × 2. Published 2026 figures suggest everything outside those rates (roofing, services, kitchens and bathrooms, external works, contingency, the builder’s margin) costs about as much again, and sometimes more.",
+      "**By stage.** The whole-house range split by Legit.ng’s August 2026 shares: foundation 15%, blockwork and structure 20%, roofing 12.5%, doors and windows 8%, electrical and plumbing 10%, tiling and ceilings 10%, painting 7.5%, kitchen, sanitary and other 17%.",
+      "**US dollars (optional).** Naira ÷ the exchange rate you enter. Nothing is pre-filled.",
+    ],
+    assumptions: [
+      "Rates are for Lagos in the second quarter of 2026. Published sources disagree about whether other cities are cheaper or dearer, so no city adjustment is made.",
+      "Land, land documents, approvals, fencing, boreholes and furniture are not included.",
+      "Premium finishes have no published upper limit. The top of the premium range is the lowest figure the source gives, marked with a +.",
+      "The stage split comes from one breakdown for a two-bedroom house. Your drawings may split differently, especially for a storey building.",
+      "Prices move with cement and the naira. This is a planning range, not a quote. See the [cost of building a house guide](/guides/cost-of-building-a-house-in-nigeria) for every source.",
+    ],
+    faqs: [
+      {
+        q: "How accurate is this calculator?",
+        a: "It is a first estimate from published 2026 rates, good for deciding whether a plan fits your budget. Two houses with the same floor area can differ a lot in cost. A bill of quantities priced from your own drawings is the reliable number.",
+      },
+      {
+        q: "Does the estimate include land?",
+        a: "No. It covers building the house only. Land, documents, approvals, fencing, a borehole and furniture are extra.",
+      },
+      {
+        q: "Why do you not convert to US dollars automatically?",
+        a: "Because the rate you get depends on when and how you change money. Enter the rate you will actually use and the calculator converts every figure.",
+      },
+    ],
+    related: [
+      { href: "/guides/cost-of-building-a-house-in-nigeria", title: "Cost of building a house in Nigeria", text: "Published 2026 ranges by house size, with sources." },
+      { href: "/guides/build-a-house-under-20-million-naira-nigeria", title: "Can ₦20 million build a house?", text: "What ₦5m to ₦30m can realistically build in 2026." },
+      { href: "/services/construction", title: "Building construction services", text: "Homes, estates and civil works, from site assessment to handover." },
+    ],
+    cta: "boq",
+    updated: "2026-12-17",
+  },
 ];
 
 export function getToolBySlug(slug: string) {

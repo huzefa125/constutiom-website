@@ -12,6 +12,7 @@ import { ServiceHero } from "@/components/sections/services/ServiceHero";
 import { BlockCalculator } from "@/components/tools/BlockCalculator";
 import { ConcreteEstimator } from "@/components/tools/ConcreteEstimator";
 import { FloorAreaCalculator } from "@/components/tools/FloorAreaCalculator";
+import { HouseCostCalculator } from "@/components/tools/HouseCostCalculator";
 import { RoofCalculator } from "@/components/tools/RoofCalculator";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { TOOLS_DATA, getToolBySlug } from "@/data/tools";
@@ -31,6 +32,8 @@ function calculatorFor(slug: string): React.ReactNode {
       return <RoofCalculator />;
     case "floor-area-calculator":
       return <FloorAreaCalculator />;
+    case "house-cost-calculator":
+      return <HouseCostCalculator />;
     default:
       return null;
   }

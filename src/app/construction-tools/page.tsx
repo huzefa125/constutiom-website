@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, BrickWall, Layers, Ruler, TriangleRight } from "lucide-react";
+import { ArrowUpRight, BrickWall, House, Layers, Ruler, TriangleRight } from "lucide-react";
 import { Cta } from "@/components/sections/Cta";
 import { EnquiryCta } from "@/components/sections/EnquiryCta";
 import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
@@ -24,6 +24,7 @@ const ICONS: Record<string, typeof BrickWall> = {
   "concrete-estimator": Layers,
   "roof-calculator": TriangleRight,
   "floor-area-calculator": Ruler,
+  "house-cost-calculator": House,
 };
 
 export default function ToolsPage() {
