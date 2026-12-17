@@ -31,6 +31,9 @@ export function OpenPopupButton({
   );
 }
 
+/** Same budget bands as the contact form. Ranges for sorting enquiries, not prices. */
+const BUDGETS = ["Under ₦10 million", "₦10–20 million", "₦20–40 million", "₦40–80 million", "Over ₦80 million", "Not sure yet"];
+
 export function TimedPopupForm() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
@@ -38,10 +41,10 @@ export function TimedPopupForm() {
   const [formData, setFormData] = React.useState({
     name: "",
     phone: "",
-    email: "",
     projectType: "Residential Bungalow / Duplex",
     location: "",
-    notes: "",
+    budget: "",
+    abroad: false,
   });
 
   const { phone, whatsappPhone } = COMPANY_DATA.contact;
@@ -97,13 +100,9 @@ export function TimedPopupForm() {
     };
   }, [isOpen, handleClose]);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-  ) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value, type } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: type === "checkbox" ? (e.target as HTMLInputElement).checked : value }));
   };
 
   const [error, setError] = React.useState("");
@@ -116,10 +115,18 @@ export function TimedPopupForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, source: "Free consultation popup" }),
+        body: JSON.stringify({
+          name: formData.name,
+          phone: formData.phone,
+          projectType: formData.projectType,
+          location: formData.location,
+          budget: formData.budget,
+          abroad: formData.abroad ? "Yes, lives outside Nigeria" : "",
+          source: "Free consultation popup",
+        }),
       });
       if (!res.ok) throw new Error();
-      trackEvent("quote_form_submit", { form: "popup", project_type: formData.projectType });
+      trackEvent("quote_form_submit", { form: "popup", project_type: formData.projectType, budget: formData.budget, abroad: formData.abroad });
       setIsSubmitted(true);
       sessionStorage.setItem("ipile_popup_dismissed", "true");
     } catch {
@@ -136,26 +143,27 @@ export function TimedPopupForm() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="popup-modal-title"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm transition-opacity duration-300 sm:items-center sm:overflow-y-auto sm:p-5"
+      className="fixed inset-0 z-[200] flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm transition-opacity duration-300 sm:items-center sm:p-5"
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="relative w-full max-w-[560px] max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-[16px] border border-black/10 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_25px_60px_rgba(0,0,0,0.3)] transform transition-all duration-300 animate-in fade-in zoom-in-95 sm:my-auto sm:max-h-none sm:overflow-hidden sm:rounded-[16px]">
+      {/* Height is capped to the visible screen on every device; the form scrolls inside while the close button stays put. */}
+      <div className="relative flex max-h-[92dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-[16px] border border-black/10 bg-white shadow-[0_25px_60px_rgba(0,0,0,0.3)] transform transition-all duration-300 animate-in fade-in zoom-in-95 sm:max-h-[calc(100dvh-2.5rem)] sm:rounded-[16px]">
         {/* Top burgundy banner strip */}
-        <div className="h-2 w-full bg-[#800020]" />
+        <div className="h-2 w-full shrink-0 bg-[#800020]" />
 
         {/* Close Button */}
         <button
           type="button"
           onClick={handleClose}
           aria-label="Close form"
-          className="absolute top-4 right-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/5 text-black/70 transition-colors hover:bg-black/10 hover:text-black cursor-pointer"
+          className="absolute top-5 right-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/5 text-black/70 transition-colors hover:bg-black/10 hover:text-black cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <div className="p-5 sm:p-8">
+        <div className="overflow-y-auto overscroll-contain p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:p-7">
           {isSubmitted ? (
             <div className="py-8 px-4 flex flex-col items-center text-center">
               <div className="w-14 h-14 rounded-full bg-[#800020]/10 text-[#800020] flex items-center justify-center mb-4">
@@ -199,16 +207,16 @@ export function TimedPopupForm() {
               {/* Title & Description */}
               <h2
                 id="popup-modal-title"
-                className="pr-10 font-heading font-bold text-[22px] sm:text-[30px] uppercase leading-[1.1] text-black tracking-tight"
+                className="pr-10 font-heading font-bold text-[22px] sm:text-[28px] uppercase leading-[1.1] text-black tracking-tight"
               >
                 Planning to Build in Nigeria?
               </h2>
-              <p className="mt-2 hidden font-[Urbanist] text-[14px] sm:block sm:text-[15px] font-medium leading-[150%] text-black/70">
+              <p className="mt-2 hidden font-[Urbanist] text-[14px] sm:block sm:text-[15px] font-medium leading-[150%] text-black/70 [@media(max-height:760px)]:!hidden">
                 Get an estimated bill of quantities and discover how Compressed Earth Bricks save 30%–40% on walling costs.
               </p>
 
               {/* Form */}
-              <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3 sm:mt-6 sm:gap-4">
+              <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3 sm:mt-5">
                 {/* Full Name */}
                 <div>
                   <label htmlFor="popup-name" className="block font-[Urbanist] text-xs font-bold uppercase tracking-wider text-black/70 mb-1">
@@ -222,7 +230,7 @@ export function TimedPopupForm() {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="e.g. Engr. Babatunde Adeleke"
-                    className="w-full rounded-[8px] border border-black/20 bg-black/[0.02] px-3.5 py-2.5 font-[Urbanist] text-base text-black sm:text-sm placeholder:text-black/40 focus:border-[#800020] focus:bg-white focus:outline-none transition-colors"
+                    className="w-full rounded-[8px] border border-black/20 bg-black/[0.02] px-3.5 py-2.5 [@media(max-height:760px)]:py-2 font-[Urbanist] text-base text-black sm:text-sm placeholder:text-black/40 focus:border-[#800020] focus:bg-white focus:outline-none transition-colors"
                   />
                 </div>
 
@@ -239,7 +247,7 @@ export function TimedPopupForm() {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="e.g. +234 808 000 0000"
-                    className="w-full rounded-[8px] border border-black/20 bg-black/[0.02] px-3.5 py-2.5 font-[Urbanist] text-base text-black sm:text-sm placeholder:text-black/40 focus:border-[#800020] focus:bg-white focus:outline-none transition-colors"
+                    className="w-full rounded-[8px] border border-black/20 bg-black/[0.02] px-3.5 py-2.5 [@media(max-height:760px)]:py-2 font-[Urbanist] text-base text-black sm:text-sm placeholder:text-black/40 focus:border-[#800020] focus:bg-white focus:outline-none transition-colors"
                   />
                 </div>
 
@@ -254,7 +262,7 @@ export function TimedPopupForm() {
                       name="projectType"
                       value={formData.projectType}
                       onChange={handleChange}
-                      className="w-full rounded-[8px] border border-black/20 bg-black/[0.02] px-3.5 py-2.5 font-[Urbanist] text-base text-black sm:text-sm focus:border-[#800020] focus:bg-white focus:outline-none transition-colors"
+                      className="w-full rounded-[8px] border border-black/20 bg-black/[0.02] px-3.5 py-2.5 [@media(max-height:760px)]:py-2 font-[Urbanist] text-base text-black sm:text-sm focus:border-[#800020] focus:bg-white focus:outline-none transition-colors"
                     >
                       <option value="Residential Bungalow / Duplex">Residential Bungalow / Duplex</option>
                       <option value="Low Cost Housing Estate">Low Cost Housing Estate</option>
@@ -276,26 +284,30 @@ export function TimedPopupForm() {
                       value={formData.location}
                       onChange={handleChange}
                       placeholder="e.g. Abuja, Ogun, Lagos, Calabar"
-                      className="w-full rounded-[8px] border border-black/20 bg-black/[0.02] px-3.5 py-2.5 font-[Urbanist] text-base text-black sm:text-sm placeholder:text-black/40 focus:border-[#800020] focus:bg-white focus:outline-none transition-colors"
+                      className="w-full rounded-[8px] border border-black/20 bg-black/[0.02] px-3.5 py-2.5 [@media(max-height:760px)]:py-2 font-[Urbanist] text-base text-black sm:text-sm placeholder:text-black/40 focus:border-[#800020] focus:bg-white focus:outline-none transition-colors"
                     />
                   </div>
                 </div>
 
-                {/* Brief Notes: optional, hidden on phones to keep the form short */}
-                <div className="hidden sm:block">
-                  <label htmlFor="popup-notes" className="block font-[Urbanist] text-xs font-bold uppercase tracking-wider text-black/70 mb-1">
-                    Estimated Budget / Notes (Optional)
+                {/* Budget range */}
+                <div>
+                  <label htmlFor="popup-budget" className="block font-[Urbanist] text-xs font-bold uppercase tracking-wider text-black/70 mb-1">
+                    Your Budget
                   </label>
-                  <textarea
-                    id="popup-notes"
-                    name="notes"
-                    rows={2}
-                    value={formData.notes}
-                    onChange={handleChange}
-                    placeholder="e.g. Looking to build a 3-bedroom bungalow under ₦20 million."
-                    className="w-full rounded-[8px] border border-black/20 bg-black/[0.02] px-3.5 py-2 font-[Urbanist] text-base text-black sm:text-sm placeholder:text-black/40 focus:border-[#800020] focus:bg-white focus:outline-none transition-colors resize-none"
-                  />
+                  <select id="popup-budget" name="budget" value={formData.budget} onChange={handleChange} className="w-full rounded-[8px] border border-black/20 bg-black/[0.02] px-3.5 py-2.5 [@media(max-height:760px)]:py-2 font-[Urbanist] text-base text-black sm:text-sm focus:border-[#800020] focus:bg-white focus:outline-none transition-colors">
+                    <option value="">Choose a range (optional)</option>
+                    {BUDGETS.map((b) => (
+                      <option key={b} value={b}>
+                        {b}
+                      </option>
+                    ))}
+                  </select>
                 </div>
+
+                <label className="flex cursor-pointer items-center gap-2.5 font-[Urbanist] text-sm font-semibold text-black">
+                  <input type="checkbox" name="abroad" checked={formData.abroad} onChange={handleChange} className="h-4 w-4 accent-[#800020]" />
+                  I live outside Nigeria
+                </label>
 
                 {error && (
                   <p role="alert" className="font-[Urbanist] text-sm text-[#800020]">
@@ -307,13 +319,13 @@ export function TimedPopupForm() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="mt-1 w-full inline-flex items-center justify-center rounded-[8px] bg-black hover:bg-[#800020] text-white py-3.5 px-6 font-heading font-bold text-sm uppercase tracking-[1.5px] transition-colors shadow-md disabled:opacity-60 cursor-pointer"
+                  className="mt-1 w-full inline-flex items-center justify-center rounded-[8px] bg-black hover:bg-[#800020] text-white py-3.5 [@media(max-height:760px)]:py-3 px-6 font-heading font-bold text-sm uppercase tracking-[1.5px] transition-colors shadow-md disabled:opacity-60 cursor-pointer"
                 >
                   {isSubmitting ? "Submitting Inquiry..." : "Request Free Project Estimate"}
                 </button>
 
                 {/* Instant WhatsApp Option */}
-                <div className="pt-2 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-[Urbanist] text-black/70">
+                <div className="pt-3 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-[Urbanist] text-black/70">
                   <span>Need an immediate answer?</span>
                   <div className="flex items-center gap-3">
                     <a
