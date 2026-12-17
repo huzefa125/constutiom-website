@@ -7,7 +7,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { telHref, whatsappHref } from "@/components/ui/PhoneActions";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { COMPANY_DATA } from "@/data/company";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { SERVICES_DATA } from "@/data/services";
 
 export function Navbar() {
@@ -133,7 +133,16 @@ export function Navbar() {
             </div>
 
             {/* Mobile Menu Toggle Button */}
-            <div className="flex lg:hidden">
+            <div className="flex items-center gap-2 lg:hidden">
+              {/* Tap to call on phones, where the header contact pill is hidden */}
+              <a
+                href={telHref(phone)}
+                aria-label={`Call ${phone}`}
+                data-cta="header-call"
+                className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#800020] text-white transition-colors hover:bg-black md:hidden"
+              >
+                <Phone className="h-5 w-5" />
+              </a>
               <button
                 type="button"
                 onClick={() => setMobileOpen(!mobileOpen)}
