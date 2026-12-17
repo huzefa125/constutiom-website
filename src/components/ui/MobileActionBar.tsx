@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { FileText, Phone } from "lucide-react";
 import { COMPANY_DATA } from "@/data/company";
@@ -7,7 +9,7 @@ import { enquiryHref, whatsappEnquiryHref } from "@/components/sections/EnquiryC
 
 /**
  * Fixed bottom bar on phones only (most search traffic is mobile). Gives one-tap call, WhatsApp and quote
- * actions without covering content. The layout adds matching bottom padding below md.
+ * actions without covering content. The WhatsApp message names the page the visitor is on. The layout adds matching bottom padding below md.
  */
 export function MobileActionBar() {
   const { phone } = COMPANY_DATA.contact;
@@ -23,6 +25,11 @@ export function MobileActionBar() {
       </a>
       <a
         href={whatsappEnquiryHref("Hello Ipile Earth, I would like to discuss a building project.")}
+        onClick={(e) => {
+          // Name the page in the opening message so the team knows what the visitor was reading.
+          const page = document.title.split(" | ")[0];
+          e.currentTarget.href = whatsappEnquiryHref(`Hello Ipile Earth, I was reading "${page}" on your website and would like a quote for my project.`);
+        }}
         target="_blank"
         rel="noopener noreferrer"
         data-cta="mobile-whatsapp"
