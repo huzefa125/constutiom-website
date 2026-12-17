@@ -20,7 +20,7 @@ export function Hero() {
         <div className="optik-hero-row">
           <div className="optik-hero-middle my-auto flex flex-col items-start gap-7">
             <h1 className="optik-hero-text hero-rise">
-              Affordable homes and quality construction across Nigeria, built with Compressed Earth Brick to cost less.
+              Building contractor in Abuja and across Nigeria. Affordable homes built with Compressed Earth Brick to cost less.
             </h1>
 
             <div className="optik-hero-btn-wrap hero-rise" style={{ "--d": "0.5s" } as React.CSSProperties}>
