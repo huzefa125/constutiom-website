@@ -1,6 +1,9 @@
 import * as React from "react";
 import Link from "next/link";
+import { ArrowRight, Calculator, MessageSquareText } from "lucide-react";
 import type { GuideBlock } from "@/data/guide-types";
+import { enquiryHref, whatsappEnquiryHref, type EnquiryType } from "@/components/sections/EnquiryCta";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
 const BOLD = /\*\*([^*]+)\*\*/g;
@@ -50,6 +53,13 @@ function Rich({ text }: { text: string }) {
   if (last < text.length) parts.push(<Bold key={`b${key++}`} text={text.slice(last)} />);
   return <>{parts}</>;
 }
+
+const CTA_LABELS: Record<EnquiryType, string> = {
+  quote: "Request a quotation",
+  boq: "Request a bill of quantities",
+  ceb: "Ask about earth bricks",
+  project: "Discuss your project",
+};
 
 const body = "font-[Urbanist] text-[17px] font-medium leading-[165%] text-black/80 sm:text-[18px]";
 
@@ -138,8 +148,8 @@ export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {block.rows.map((row) => (
-                      <tr key={row[0]} className="border-b border-black/10 last:border-0 align-top">
+                    {block.rows.map((row, r) => (
+                      <tr key={row[0]} id={block.rowIds?.[r]} className="scroll-mt-28 border-b border-black/10 last:border-0 align-top">
                         {row.map((cell, c) =>
                           c === 0 ? (
                             <th key={c} scope="row" className="px-4 py-3 font-bold text-black">
@@ -158,6 +168,38 @@ export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
                 {block.foot && <p className="border-t border-black/10 px-4 py-3 text-sm font-medium text-black/65">{block.foot}</p>}
               </div>
             );
+          case "cta": {
+            const isCalc = block.offer === "calculator";
+            return (
+              <aside key={i} className="rounded-[14px] bg-[#800020] p-6 text-white sm:p-7">
+                <p className="font-heading text-[22px] font-bold uppercase leading-[1.05] sm:text-[26px]">{block.title}</p>
+                <p className="mt-3 font-[Urbanist] text-[16px] font-medium leading-[155%] text-white/85 [&_a]:text-[#FCC995] [&_a:hover]:text-white">
+                  <Rich text={block.text} />
+                </p>
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                  <Link
+                    href={isCalc ? "/construction-tools/block-calculator" : enquiryHref(block.offer as EnquiryType)}
+                    data-cta={isCalc ? "inline-calculator" : `inline-${block.offer}`}
+                    className="group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-[10px] bg-[#FCC995] px-5 py-3 font-[Urbanist] text-[16px] font-bold text-black transition-colors hover:bg-[#FFD700]"
+                  >
+                    {isCalc ? <Calculator className="h-5 w-5 shrink-0" /> : <MessageSquareText className="h-5 w-5 shrink-0" />}
+                    {isCalc ? "Open the block calculator" : CTA_LABELS[block.offer as EnquiryType]}
+                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  <a
+                    href={whatsappEnquiryHref(`Hello Ipile Earth, I read your page "${block.context}" and would like a quote for my project.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta="inline-whatsapp"
+                    className="inline-flex min-h-[52px] items-center justify-center gap-3 rounded-[10px] bg-[#25D366] px-5 py-3 font-[Urbanist] text-[16px] font-bold text-white transition-colors hover:bg-[#1ebe57]"
+                  >
+                    <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                    WhatsApp us
+                  </a>
+                </div>
+              </aside>
+            );
+          }
         }
       })}
     </div>

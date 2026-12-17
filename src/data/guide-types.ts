@@ -12,7 +12,13 @@ export type GuideBlock =
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
   | { type: "note"; title: string; text: string }
-  | { type: "table"; caption: string; headers: string[]; rows: string[][]; foot?: string };
+  /** `rowIds` gives each row an anchor, e.g. "lagos" for /guides/...#lagos. */
+  | { type: "table"; caption: string; headers: string[]; rows: string[][]; foot?: string; rowIds?: string[] }
+  /**
+   * Inline call to action inside the article. `offer` sets the main button: an enquiry type, or "calculator"
+   * for the block calculator. `context` names the page in the WhatsApp message.
+   */
+  | { type: "cta"; title: string; text: string; offer: EnquiryType | "calculator"; context: string };
 
 export interface GuideSource {
   name: string;
