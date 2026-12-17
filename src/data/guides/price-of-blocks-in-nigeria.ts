@@ -8,11 +8,12 @@ import type { GuideItem } from "../guide-types";
 export const BLOCK_PRICE_GUIDE: GuideItem = {
   slug: "price-of-blocks-in-nigeria",
   short: "Price of Blocks in Nigeria",
-  title: "How Much Is a Building Block in Nigeria in 2026?",
-  seoTitle: "How Much Is a Block in Nigeria? 6 & 9-Inch Prices (2026)",
+  title: "Price of Blocks in Nigeria (Updated November 2026)",
+  // Put the month of the latest price check in the title. Change it only when the prices are re-checked.
+  seoTitle: "Price of Blocks in Nigeria Today (Nov 2026): 6 & 9 Inch",
   seoDescription:
-    "9-inch block: ₦650–₦1,400. 6-inch: ₦450–₦1,000. Latest: ₦1,000 and ₦850 in Lagos, ₦800 and ₦650 in Kano (Nov 2026). Plus blocks per m² and per house.",
-  heroLines: ["HOW MUCH IS A BLOCK", "IN NIGERIA IN 2026?"],
+    "9-inch blocks cost ₦1,000 and 6-inch ₦850 in Lagos (Nov 2026), ₦450–₦1,400 nationwide. Prices by city, blocks per house and a free block calculator.",
+  heroLines: ["PRICE OF BLOCKS IN", "NIGERIA, NOVEMBER 2026"],
   heroText:
     "Current prices for 6-inch and 9-inch sandcrete blocks, how many you need, what a wall really costs, and why the cheapest block can cost you more.",
   image: "/images/service-photos/general-contracts-procurement-3.webp",
@@ -24,7 +25,11 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
   blocks: [
     {
       type: "p",
-      text: "Block prices in Nigeria change month to month, and the figures online disagree by hundreds of naira. This guide puts the most recent published 2026 prices side by side, says where each one comes from and when, and shows you how to turn a price per block into a budget for your walls.",
+      text: "**A 9-inch sandcrete block costs about ₦650 to ₦1,400 in Nigeria in 2026, and a 6-inch block about ₦450 to ₦1,000**, at the yard before delivery. The latest figures we found, from 20 November 2026, are ₦1,000 for a 9-inch and ₦850 for a 6-inch block in Lagos, and ₦800 and ₦650 in Kano. [Prices by city](#city-prices) are below.",
+    },
+    {
+      type: "p",
+      text: "**Last checked: 22 November 2026**, against the published price sources listed at the end of this guide. Block prices follow cement and change month to month, so treat these as a guide and get written quotes from yards near your site.",
     },
     {
       type: "table",
@@ -86,6 +91,36 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
     },
     {
       type: "h2",
+      id: "city-prices",
+      text: "Block prices by city: Lagos, Abuja, Ogun, Ibadan, Port Harcourt, Enugu",
+      answer:
+        "Lagos is usually the dearest: the latest figures are ₦1,000 for a 9-inch block and ₦850 for a 6-inch (PlanLab, 20 November 2026). Published 2026 figures for a 9-inch block run from ₦663 to ₦1,250 in Abuja and ₦600 to ₦1,050 in Ibadan and Enugu. We found no dated 2026 figure for Ogun State.",
+    },
+    {
+      type: "table",
+      caption: "Price per block by city, 2026",
+      headers: ["City", "9-inch hollow", "6-inch hollow", "Source and date"],
+      rowIds: ["lagos", "abuja", "ogun", "ibadan", "port-harcourt", "enugu", "kano"],
+      rows: [
+        ["Lagos", "₦1,000 (range ₦650 – ₦1,000). Earlier in 2026: ₦666 (June), ₦950 – ₦1,400 (February)", "₦850 (range ₦750 – ₦850). Earlier: ₦700 – ₦1,000 (February)", "PlanLab, 20 November 2026. Earlier figures: Nigeria Building Cost"],
+        ["Abuja (FCT)", "₦663 (June). ₦850 – ₦1,250 (February)", "₦630 – ₦900 (February)", "Nigeria Building Cost, June and February 2026"],
+        ["Ogun State", "No dated 2026 figure found", "No dated 2026 figure found", "None of the sources we checked lists Ogun. Ask yards near your site."],
+        ["Ibadan (Oyo)", "₦600 – ₦750 (June). ₦700 – ₦1,050 (February)", "₦550 – ₦800 (February)", "Nigeria Building Cost, June and February 2026"],
+        ["Port Harcourt (Rivers)", "₦657 (June)", "Not given", "Nigeria Building Cost, June 2026"],
+        ["Enugu", "₦600 – ₦750 (June). ₦700 – ₦1,050 (February)", "₦550 – ₦800 (February)", "Nigeria Building Cost, June and February 2026"],
+        ["Kano", "₦800", "₦650", "PlanLab, 20 November 2026"],
+      ],
+      foot: "Per block at the yard, before delivery. Nigeria Building Cost estimates delivery at 5–10% of the block bill. None of these sources gives a 5-inch block price, so we have not printed one.",
+    },
+    {
+      type: "cta",
+      title: "Get a block and materials estimate for your plan",
+      text: "Send us your drawings and where your land is. We will tell you how many blocks your walls take, what cement and labour add, and what the walls would cost in Compressed Earth Brick instead.",
+      offer: "boq",
+      context: "Price of blocks in Nigeria",
+    },
+    {
+      type: "h2",
       id: "six-vs-nine",
       text: "What is the difference between a 6-inch and a 9-inch block?",
       answer:
@@ -144,6 +179,13 @@ export const BLOCK_PRICE_GUIDE: GuideItem = {
         ["₦1,400 (top of the Lagos range)", "₦3.5 million", "₦5.6 million"],
       ],
       foot: "Method: number of blocks × price per block. Block counts are from Nigeria Building Cost (3 February 2026). Totals are our arithmetic and exclude wastage, delivery, mortar and labour.",
+    },
+    {
+      type: "cta",
+      title: "How many blocks do you need?",
+      text: "Enter your wall lengths, height, doors and windows, and the free block calculator gives you the count for 9-inch and 6-inch walls, with wastage, and the cost at your local price.",
+      offer: "calculator",
+      context: "Price of blocks in Nigeria",
     },
     {
       type: "p",
