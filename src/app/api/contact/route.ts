@@ -5,7 +5,10 @@ const FIELD_LABELS: Record<string, string> = {
   email: "Email",
   phone: "Phone",
   projectType: "Project type",
-  location: "Location",
+  location: "Location of land",
+  houseType: "What they want to build",
+  budget: "Budget",
+  abroad: "Lives abroad",
   comment: "Message",
   notes: "Budget / notes",
 };

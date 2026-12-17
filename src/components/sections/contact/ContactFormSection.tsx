@@ -3,6 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { OpenPopupButton } from "@/components/ui/TimedPopupForm";
+import { trackEvent } from "@/lib/track";
 
 /** Values for `?enquiry=` set by EnquiryCta links. The label is sent as the project type. */
 const ENQUIRY_OPTIONS: { value: string; label: string }[] = [
@@ -16,34 +17,48 @@ const ENQUIRY_OPTIONS: { value: string; label: string }[] = [
 
 const noopSubscribe = () => () => {};
 
+/** What the visitor wants to build. Short list so the form stays quick on a phone. */
+const HOUSE_TYPES = [
+  "2-bedroom flat or bungalow",
+  "3-bedroom bungalow",
+  "4-bedroom bungalow",
+  "Duplex",
+  "Several units or an estate",
+  "School, church or other institution",
+  "Renovation or maintenance",
+  "Compressed Earth Bricks only",
+  "Something else",
+];
+
+/** Budget bands the visitor picks from. These are ranges for sorting enquiries, not prices. */
+const BUDGETS = ["Under ₦10 million", "₦10–20 million", "₦20–40 million", "₦40–80 million", "Over ₦80 million", "Not sure yet"];
+
 export function ContactFormSection() {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [isSubmitted, setIsSubmitted] = React.useState(false);
   const [formData, setFormData] = React.useState({
     name: "",
-    email: "",
     phone: "",
-    enquiry: "",
+    location: "",
+    houseType: "",
+    budget: "",
+    abroad: false,
     comment: "",
   });
 
-  // Pre-select the enquiry type from the link the visitor followed (`?enquiry=boq`). The server snapshot is
+  // The enquiry type comes from the link the visitor followed (`?enquiry=boq`). The server snapshot is
   // null, so the prerendered page stays static and the value appears after hydration.
   const urlEnquiry = React.useSyncExternalStore(
     noopSubscribe,
     () => new URLSearchParams(window.location.search).get("enquiry"),
     () => null,
   );
-  const enquiry =
-    formData.enquiry || (urlEnquiry && ENQUIRY_OPTIONS.some((o) => o.value === urlEnquiry) ? urlEnquiry : "quote");
+  const enquiry = urlEnquiry && ENQUIRY_OPTIONS.some((o) => o.value === urlEnquiry) ? urlEnquiry : "quote";
+  const enquiryLabel = ENQUIRY_OPTIONS.find((o) => o.value === enquiry)?.label;
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value, type } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: type === "checkbox" ? (e.target as HTMLInputElement).checked : value }));
   };
 
   const [error, setError] = React.useState("");
@@ -58,14 +73,18 @@ export function ContactFormSection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: formData.name,
-          email: formData.email,
           phone: formData.phone,
+          location: formData.location,
+          houseType: formData.houseType,
+          budget: formData.budget,
+          abroad: formData.abroad ? "Yes, lives outside Nigeria" : "",
           comment: formData.comment,
-          projectType: ENQUIRY_OPTIONS.find((o) => o.value === enquiry)?.label,
+          projectType: enquiryLabel,
           source: "Contact page form",
         }),
       });
       if (!res.ok) throw new Error();
+      trackEvent("quote_form_submit", { form: "contact", enquiry, budget: formData.budget, abroad: formData.abroad });
       setIsSubmitted(true);
     } catch {
       setError("Sorry, your message could not be sent. Please try again or contact us on WhatsApp.");
@@ -133,7 +152,7 @@ export function ContactFormSection() {
                 type="button"
                 onClick={() => {
                   setIsSubmitted(false);
-                  setFormData((prev) => ({ ...prev, name: "", email: "", phone: "", comment: "" }));
+                  setFormData((prev) => ({ ...prev, name: "", phone: "", location: "", comment: "" }));
                 }}
                 className="mt-6 font-[Urbanist] text-xs uppercase tracking-widest text-[#FCC995] underline hover:text-white transition-colors cursor-pointer"
               >
@@ -142,88 +161,119 @@ export function ContactFormSection() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-8 sm:gap-9 w-full">
+              {enquiryLabel && enquiry !== "quote" && (
+                <p className="-mb-4 font-[Urbanist] text-sm font-semibold text-[#800020]">Request: {enquiryLabel}</p>
+              )}
+
               {/* Field 1: Full name */}
-              <div className="flex flex-col">
-                <input
-                  type="text"
-                  name="name"
-                  id="name"
-                  aria-label="Full name"
-                  autoComplete="name"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Full name *"
-                  className="w-full bg-transparent border-b border-black text-black placeholder:text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px]"
-                />
-              </div>
+              <input
+                type="text"
+                name="name"
+                aria-label="Full name"
+                autoComplete="name"
+                required
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Full name *"
+                className="w-full bg-transparent border-b border-black text-black placeholder:text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px]"
+              />
 
-              {/* Field 2: Email */}
-              <div className="flex flex-col">
-                <input
-                  type="email"
-                  name="email"
-                  id="email"
-                  aria-label="Email"
-                  autoComplete="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Email *"
-                  className="w-full bg-transparent border-b border-black text-black placeholder:text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px]"
-                />
-              </div>
+              {/* Field 2: WhatsApp number. Nigerian clients reply faster on WhatsApp than by email. */}
+              <input
+                type="tel"
+                name="phone"
+                aria-label="WhatsApp or phone number"
+                autoComplete="tel"
+                required
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="WhatsApp number *"
+                className="w-full bg-transparent border-b border-black text-black placeholder:text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px]"
+              />
 
-              {/* Field 3: Phone number */}
-              <div className="flex flex-col">
-                <input
-                  type="tel"
-                  name="phone"
-                  id="phone"
-                  aria-label="Phone number"
-                  autoComplete="tel"
-                  required
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="Phone number *"
-                  className="w-full bg-transparent border-b border-black text-black placeholder:text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px]"
-                />
-              </div>
+              {/* Field 3: Location of the land */}
+              <input
+                type="text"
+                name="location"
+                aria-label="Where is your land?"
+                required
+                value={formData.location}
+                onChange={handleChange}
+                placeholder="Where is your land? e.g. Kuje, Abuja *"
+                className="w-full bg-transparent border-b border-black text-black placeholder:text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px]"
+              />
 
-              {/* Field 4: Enquiry type */}
-              <div className="flex flex-col">
-                <label htmlFor="enquiry" className="mb-1 font-[Urbanist] text-xs font-semibold uppercase tracking-wider text-black/60">
-                  What do you need?
-                </label>
-                <select
-                  name="enquiry"
-                  id="enquiry"
-                  value={enquiry}
-                  onChange={handleChange}
-                  className="w-full cursor-pointer bg-transparent border-b border-black text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px]"
-                >
-                  {ENQUIRY_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-6">
+                {/* Field 4: What they want to build */}
+                <div className="flex flex-col">
+                  <label htmlFor="houseType" className="mb-1 font-[Urbanist] text-xs font-semibold uppercase tracking-wider text-black/60">
+                    What do you want to build?
+                  </label>
+                  <select
+                    name="houseType"
+                    id="houseType"
+                    required
+                    value={formData.houseType}
+                    onChange={handleChange}
+                    className="w-full cursor-pointer w-full bg-transparent border-b border-black text-black placeholder:text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px]"
+                  >
+                    <option value="" disabled>
+                      Choose one
                     </option>
-                  ))}
-                </select>
+                    {HOUSE_TYPES.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Field 5: Budget range */}
+                <div className="flex flex-col">
+                  <label htmlFor="budget" className="mb-1 font-[Urbanist] text-xs font-semibold uppercase tracking-wider text-black/60">
+                    Your budget
+                  </label>
+                  <select
+                    name="budget"
+                    id="budget"
+                    required
+                    value={formData.budget}
+                    onChange={handleChange}
+                    className="w-full cursor-pointer w-full bg-transparent border-b border-black text-black placeholder:text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px]"
+                  >
+                    <option value="" disabled>
+                      Choose a range
+                    </option>
+                    {BUDGETS.map((b) => (
+                      <option key={b} value={b}>
+                        {b}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
-              {/* Field 5: Your comment */}
-              <div className="flex flex-col">
-                <textarea
-                  name="comment"
-                  id="comment"
-                  aria-label="Your project"
-                  required
-                  rows={3}
-                  value={formData.comment}
+              <label className="flex cursor-pointer items-center gap-3 font-[Urbanist] text-[15px] font-semibold text-black sm:text-[16px]">
+                <input
+                  type="checkbox"
+                  name="abroad"
+                  checked={formData.abroad}
                   onChange={handleChange}
-                  placeholder="Your project: location, size, budget or plan *"
-                  className="w-full bg-transparent border-b border-black text-black placeholder:text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px] resize-y min-h-[80px]"
+                  className="h-5 w-5 accent-[#800020]"
                 />
-              </div>
+                I live outside Nigeria
+              </label>
+
+              {/* Optional: plan details */}
+              <textarea
+                name="comment"
+                aria-label="Anything else about your project (optional)"
+                rows={2}
+                value={formData.comment}
+                onChange={handleChange}
+                placeholder="Anything else? Plot size, plan, timing (optional)"
+                className="w-full bg-transparent border-b border-black text-black placeholder:text-black focus:outline-none pb-2.5 font-[Urbanist] text-[15px] sm:text-[16px] resize-y min-h-[64px]"
+              />
 
               {error && (
                 <p role="alert" className="font-[Urbanist] text-sm text-[#800020]">
