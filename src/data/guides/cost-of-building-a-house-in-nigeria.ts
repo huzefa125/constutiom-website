@@ -8,9 +8,9 @@ export const COST_GUIDE: GuideItem = {
   slug: "cost-of-building-a-house-in-nigeria",
   short: "Cost of Building a House",
   title: "Cost of Building a House in Nigeria (2026)",
-  seoTitle: "Cost of Building a House in Nigeria (2026): 2, 3 & 4-Bedroom",
+  seoTitle: "Cost of Building a House in Nigeria (2026): 2, 3 & 4 Bed",
   seoDescription:
-    "How much to build a house in Nigeria in 2026 (excl. land): 2-bed ₦20–40m, 3-bed ₦11–60m+, ₦65k–₦220k per m². Sourced figures and a full cost breakdown.",
+    "A 3-bedroom house in Lagos costs ₦16–28m to build at mid-market finish in 2026, ₦11–17m economy (excl. land). 2-bed ₦20–40m. Costs per m² and by stage.",
   heroLines: ["COST OF BUILDING", "A HOUSE IN NIGERIA"],
   heroText:
     "Published 2026 price ranges, cost per square metre, where the money goes, and a worked example of what earth bricks can save.",
@@ -23,7 +23,7 @@ export const COST_GUIDE: GuideItem = {
   blocks: [
     {
       type: "p",
-      text: "Ask five people what a house costs in Nigeria and you will hear five different numbers. They are not all wrong. Materials, finishes, location and the year all move the total, and prices in 2026 have moved quickly. This guide collects the published figures in one place, shows where they come from, and explains why they disagree.",
+      text: "**A three-bedroom house in Lagos costs about ₦16–28 million to build at mid-market finish in 2026**, ₦11–17 million at economy finish and ₦29–60 million or more at premium (Ownkey, June 2026). A two-bedroom house is quoted at ₦20–40 million (Legit.ng, August 2026). All figures exclude land. The table below compares house sizes.",
     },
     {
       type: "table",
@@ -37,6 +37,13 @@ export const COST_GUIDE: GuideItem = {
         ["Cement, 50kg bag", "₦9,000 – ₦13,000", "Ownkey and Legit.ng, 2026"],
       ],
       foot: "Estimates, not quotes. The detail behind each figure is below.",
+    },
+    {
+      type: "cta",
+      title: "Get a cost estimate for your own plan",
+      text: "Published ranges are wide because every plan is different. Send us your drawings, or tell us the house you want and where your land is, and we will price it with a bill of quantities. Working with a fixed budget? See [what ₦20 million can build](/guides/build-a-house-under-20-million-naira-nigeria).",
+      offer: "boq",
+      context: "Cost of building a house in Nigeria",
     },
     {
       type: "p",
