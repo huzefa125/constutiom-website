@@ -1,6 +1,11 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Phone } from "lucide-react";
+import { COMPANY_DATA } from "@/data/company";
+import { enquiryHref, whatsappEnquiryHref } from "@/components/sections/EnquiryCta";
+import { telHref } from "@/components/ui/PhoneActions";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 const TITLE_LINES = [
   { text: "IPILE", className: "optik-title-ipile" },
@@ -8,6 +13,7 @@ const TITLE_LINES = [
 ];
 
 export function Hero() {
+  const { phone } = COMPANY_DATA.contact;
   return (
     <section className="optik-hero">
       <div className="optik-container">
@@ -19,11 +25,11 @@ export function Hero() {
 
             <div className="optik-hero-btn-wrap hero-rise" style={{ "--d": "0.5s" } as React.CSSProperties}>
               <div className="optik-theme-button-wrap">
-                <Link href="/projects" className="optik-btn-link-wrap group">
+                <Link href={enquiryHref("quote")} data-cta="hero-quote" className="optik-btn-link-wrap group">
                   <div className="optik-btn-text-wrap-02">
                     <div className="optik-btn-text-box">
-                      <span className="optik-button-text">EXPLORE OUR WORK</span>
-                      <span className="optik-button-text">EXPLORE OUR WORK</span>
+                      <span className="optik-button-text">GET A QUOTE</span>
+                      <span className="optik-button-text">GET A QUOTE</span>
                     </div>
 
                     <div className="w-7 h-7 rounded-full bg-[#FCC995] group-hover:bg-[#FFD700] transition-colors flex items-center justify-center shrink-0">
@@ -44,6 +50,24 @@ export function Hero() {
                     </div>
                   </div>
                 </Link>
+              </div>
+
+              {/* Direct contact above the fold: most visitors are on phones and prefer WhatsApp */}
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-[Urbanist] text-[15px] font-bold">
+                <a
+                  href={whatsappEnquiryHref("Hello Ipile Earth, I would like a quote for my building project.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta="hero-whatsapp"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-white transition-colors hover:bg-[#1ebe57]"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  WhatsApp
+                </a>
+                <a href={telHref(phone)} data-cta="hero-call" className="inline-flex items-center gap-2 text-black transition-colors hover:text-[#800020]">
+                  <Phone className="h-4 w-4" />
+                  {phone}
+                </a>
               </div>
             </div>
           </div>
