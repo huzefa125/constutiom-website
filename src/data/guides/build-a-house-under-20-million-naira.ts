@@ -10,7 +10,7 @@ export const BUDGET_GUIDE: GuideItem = {
   title: "Can ₦20 Million Build a House in Nigeria in 2026?",
   seoTitle: "Can ₦20 Million Build a House in Nigeria or Lagos? (2026)",
   seoDescription:
-    "Yes, with a small plan: about 70–100 m² at standard finish, excluding land. What ₦10m, ₦15m and ₦20m build in 2026, in Lagos and elsewhere, and what to cut.",
+    "Yes, with a small plan: about 70–100 m² at standard finish, excluding land. What ₦5m, ₦10m, ₦15m, ₦20m and ₦30m can build in 2026, and what to cut.",
   heroLines: ["CAN ₦20 MILLION BUILD", "A HOUSE IN NIGERIA?"],
   heroText:
     "What ₦10 million, ₦15 million and ₦20 million can realistically build in Nigeria in 2026, where the money goes, and how to stay inside the budget.",
@@ -30,11 +30,20 @@ export const BUDGET_GUIDE: GuideItem = {
       caption: "At a glance: what each budget can realistically build in 2026, excluding land",
       headers: ["Budget", "Realistic outcome", "Why"],
       rows: [
+        ["₦5 million", "Not a complete house. It can start a phased build: the foundation and some walling on a small plan.", "At 2026 Lagos rates, ₦5 million covers structure and finishes for only about 60 m² at basic finish, before roofing, services and everything else (our arithmetic, table below)."],
         ["₦10 million", "A complete house only if it is very small and basic. More often, the first phase of a larger house: foundation, walls and roof.", "Below every published 2026 range for a complete two- or three-bedroom house."],
         ["₦15 million", "A small three-bedroom bungalow at economy finish is possible, especially outside Lagos.", "Inside the ₦11–17 million economy range for a Lagos three-bedroom (Ownkey, June 2026)."],
         ["₦20 million", "A modest two- or three-bedroom bungalow with standard finishes, if the plan is simple and the scope is controlled.", "The bottom of the ₦20–40 million two-bedroom range (Legit.ng, August 2026) and inside the ₦16–28 million mid-market three-bedroom range (Ownkey)."],
+        ["₦30 million", "A two- or three-bedroom bungalow at standard finish with more room for roofing, services and contingency.", "The middle of the ₦20–40 million two-bedroom range (Legit.ng) and just above the ₦16–28 million mid-market three-bedroom range in Lagos (Ownkey)."],
       ],
       foot: "Outcomes are our reading of the published ranges, not quotes. Land, documents and approvals are extra.",
+    },
+    {
+      type: "cta",
+      title: "Tell us your budget and location",
+      text: "Send us your budget, where your land is and the house you have in mind. We will tell you plainly what it can build, and whether Compressed Earth Brick would stretch it further.",
+      offer: "quote",
+      context: "Can 20 million naira build a house in Nigeria",
     },
     {
       type: "h2",
