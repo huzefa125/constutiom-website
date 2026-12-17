@@ -25,10 +25,13 @@ const GUIDE_EDITS: Record<string, string> = {
 };
 // Every guide gained an enquiry call to action on 11 December 2026.
 for (const g of GUIDES_DATA) GUIDE_EDITS[`/guides/${g.slug}`] = SEO_PASS;
+/** 17 December 2026: inline enquiry blocks on every guide except the MOFI news article; new intros on the top four. */
+const LEAD_PASS = "2026-12-17";
+for (const g of GUIDES_DATA) if (g.slug !== "mofi-shelter-afrique-100bn-housing-deal") GUIDE_EDITS[`/guides/${g.slug}`] = LEAD_PASS;
 const latest = (...dates: (string | undefined)[]) =>
   dates.filter((d): d is string => Boolean(d)).sort().at(-1) ?? DEFAULT_UPDATED;
 const UPDATED: Record<string, string> = {
-  "/": "2026-11-22",
+  "/": LEAD_PASS,
   "/services": SEO_PASS,
   "/services/construction": SEO_PASS,
   "/services/building-maintenance": SEO_PASS,
@@ -39,9 +42,9 @@ const UPDATED: Record<string, string> = {
   "/locations/abuja": SEO_PASS,
   "/locations/cross-river": SEO_PASS,
   "/locations/ogun": SEO_PASS,
-  "/compressed-earth-bricks": SEO_PASS,
+  "/compressed-earth-bricks": LEAD_PASS,
   "/affordable-housing-nigeria": SEO_PASS,
-  "/construction-tools": SEO_PASS,
+  "/construction-tools": LEAD_PASS,
   "/guides": latest(...GUIDES_DATA.map((g) => g.updated), ...Object.values(GUIDE_EDITS)),
 };
 
