@@ -137,6 +137,13 @@ export const LAND_GUIDE: GuideItem = {
       foot: "Our summary of the Land Use Act and the law firm guides listed at the end. A strong document can still be forged or overtaken by acquisition, so every one of them needs a search.",
     },
     {
+      type: "cta",
+      title: "Land sorted? Plan the build",
+      text: "When your title is in order, tell us where the land is and what you want to build. We will talk you through design, drawings and cost.",
+      offer: "project",
+      context: "Land documents in Nigeria",
+    },
+    {
       type: "p",
       text: "A **Power of Attorney** lets one person act for another. It does not transfer ownership, whatever the seller says. In the FCT, AGIS lists the Minister’s consent to a Deed of Assignment as requiring a developed plot, which is why undeveloped plots there often change hands by registered power of attorney. You are still relying on the donor’s title. A **receipt**, even a family receipt signed by the Baale, proves only that you paid someone. Keep every receipt, but do not mistake a file of receipts for a title.",
     },

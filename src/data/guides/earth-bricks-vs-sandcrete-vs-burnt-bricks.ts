@@ -81,6 +81,13 @@ export const BRICKS_GUIDE: GuideItem = {
       foot: "Sources are listed at the end of this guide. N/mm² is newtons per square millimetre, the unit for compressive strength. W/mK is a measure of heat conduction: a lower number means better insulation.",
     },
     {
+      type: "cta",
+      title: "Would earth bricks suit your build?",
+      text: "Tell us where your land is and what you plan to build. We will tell you whether Compressed Earth Bricks suit your soil and site, and price the walls in earth brick and in sandcrete.",
+      offer: "ceb",
+      context: "Earth bricks vs sandcrete vs burnt bricks",
+    },
+    {
       type: "h2",
       id: "strength",
       text: "How strong are earth bricks compared with sandcrete?",

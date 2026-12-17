@@ -51,6 +51,13 @@ export const CONTRACTOR_GUIDE: GuideItem = {
       foot: "Risk ratings are our own judgement, based on who carries the cost of mistakes under each route. They assume you check registration and sign a written contract.",
     },
     {
+      type: "cta",
+      title: "Comparing contractors?",
+      text: "Ask us for a quotation alongside the others. Our CAC number is RC 1461757, our lead engineer is COREN-registered ([meet the team](/about)), and our finished work is on our [projects page](/projects).",
+      offer: "quote",
+      context: "How to choose a building contractor in Nigeria",
+    },
+    {
       type: "p",
       text: "No route is right for everyone. A retired engineer living next to the plot can run direct labour well. A nurse in Manchester with two weeks of leave a year usually cannot. Be honest about how much time you have, how close you are to the site, and how much you know about building, then choose the route that matches.",
     },

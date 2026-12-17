@@ -42,6 +42,13 @@ export const PLANNING_GUIDE: GuideItem = {
       foot: "Steps 2 to 6 often overlap. Approval cannot be filed without title documents and drawings, so land and design come first.",
     },
     {
+      type: "cta",
+      title: "Turn your plan into a budget",
+      text: "Once you have drawings, a bill of quantities prices every item in them, from blocks to roofing. Send us your plan and where your land is.",
+      offer: "boq",
+      context: "How to plan a house in Nigeria",
+    },
+    {
       type: "h2",
       id: "budget",
       text: "What should your budget cover before you start building?",

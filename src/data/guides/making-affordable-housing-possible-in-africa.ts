@@ -119,6 +119,13 @@ export const OLUWOLE_AFRICA_HOUSING_GUIDE: GuideItem = {
       foot: "Figures reflect on-site construction metrics recorded across Ipile projects in Abuja and Cross River State, benchmarked against commercial sandcrete walling rates.",
     },
     {
+      type: "cta",
+      title: "Building affordably in Nigeria?",
+      text: "We build homes in Compressed Earth Brick to keep the cost down. Tell us your budget and where your land is, and we will say what it can build.",
+      offer: "quote",
+      context: "Affordable housing in Africa",
+    },
+    {
       type: "h2",
       id: "simple-designs-lower-costs",
       text: "Why is keeping house designs simple critical for homes under 20 million naira?",

@@ -91,6 +91,13 @@ export const BUILD_GUIDE: GuideItem = {
       foot: "Sources disagree because they cover different soils, machines and test methods. Treat these as a starting range to test, not a recipe.",
     },
     {
+      type: "cta",
+      title: "Planning to build with interlocking bricks?",
+      text: "We make Compressed Earth Bricks and build with them. Tell us about your project and we will say whether your site suits them and what the walls would cost.",
+      offer: "ceb",
+      context: "How to build with interlocking earth bricks",
+    },
+    {
       type: "p",
       text: "More cement means stronger blocks and higher cost, and the gain flattens as the dose rises. The lesson from the Nigerian study is that the cheapest dose may not be adequate: at 5% the blocks fell short of the strength the authors cite from NBRRI, and at 10% they passed. A responsible producer presses trial blocks at two or three doses, cures them, soaks some, crushes them and picks the lowest dose that passes. Ask any block supplier for exactly those results.",
     },
