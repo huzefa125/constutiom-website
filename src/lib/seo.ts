@@ -85,7 +85,12 @@ export const ORGANIZATION_SCHEMA = {
     addressRegion: "Ogun State",
     addressCountry: "NG",
   },
-  areaServed: { "@type": "Country", name: "Nigeria" },
+  // Add "geo" (latitude/longitude of the office) once the owner confirms the coordinates.
+  hasMap: `https://www.google.com/maps?q=${encodeURIComponent(COMPANY_DATA.contact.address)}`,
+  areaServed: [
+    { "@type": "Country", name: "Nigeria" },
+    ...COMPANY_DATA.operationalRegions.map((name) => ({ "@type": "AdministrativeArea", name })),
+  ],
   knowsAbout: [
     "Low cost construction in Nigeria",
     "African construction company",
