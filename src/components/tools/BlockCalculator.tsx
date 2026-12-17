@@ -1,7 +1,11 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { Plus, Trash2 } from "lucide-react";
+import { enquiryHref, whatsappEnquiryHref } from "@/components/sections/EnquiryCta";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { trackEvent } from "@/lib/track";
 import { calculateBlocks, validateBlocks, type WallType } from "@/lib/calculators";
 import { Errors, Field, Panel, Results, Select, SmallButton, Stat, fmt, num } from "./ToolUi";
 
@@ -44,6 +48,29 @@ export function BlockCalculator() {
   const result = errors.length ? null : calculateBlocks(input);
   const prices: Record<WallType, number> = { "9-inch": num(price9), "6-inch": num(price6) };
   const cost = result?.rows.reduce((s, r) => (prices[r.type] > 0 ? s + r.blocks * prices[r.type] : s), 0) ?? 0;
+
+  // Count a completed calculation once, after the visitor has changed an input and paused for a moment.
+  const totalBlocks = result?.totalBlocks ?? 0;
+  const firstRun = React.useRef(true);
+  const tracked = React.useRef(false);
+  React.useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false;
+      return;
+    }
+    if (tracked.current || totalBlocks <= 0) return;
+    const t = setTimeout(() => {
+      tracked.current = true;
+      trackEvent("calculator_complete", { tool: "block-calculator", total_blocks: totalBlocks });
+    }, 1500);
+    return () => clearTimeout(t);
+  }, [totalBlocks]);
+
+  const estimateMessage = result
+    ? `Hello Ipile Earth, I used your block calculator: ${result.rows
+        .map((r) => `${fmt(r.blocks, 0)} ${r.type} blocks for ${fmt(r.netArea)} m² of wall`)
+        .join(", ")}. I would like an exact quote for my building.`
+    : "";
 
   const setWall = (id: number, patch: Partial<WallRow>) => setWalls((ws) => ws.map((w) => (w.id === id ? { ...w, ...patch } : w)));
   const setOpening = (id: number, patch: Partial<OpeningRow>) => setOpenings((os) => os.map((o) => (o.id === id ? { ...o, ...patch } : o)));
@@ -150,6 +177,25 @@ export function BlockCalculator() {
                 One block covers {fmt(result.areaPerBlock, 4)} m² with its joints, so you need about {fmt(result.blocksPerSquareMetre)} blocks per square metre.
               </p>
               {cost > 0 && <Stat label="Blocks only, before delivery" value={`₦${fmt(cost, 0)}`} big />}
+              <div className="mt-5 flex flex-col gap-3">
+                <Link
+                  href={enquiryHref("boq")}
+                  data-cta="calculator-quote"
+                  className="flex min-h-[48px] items-center justify-center rounded-[10px] bg-[#FCC995] px-4 py-3 font-[Urbanist] text-[15px] font-bold text-black transition-colors hover:bg-[#FFD700]"
+                >
+                  Get an exact quote from your drawings
+                </Link>
+                <a
+                  href={whatsappEnquiryHref(estimateMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta="calculator-whatsapp"
+                  className="flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] bg-[#25D366] px-4 py-3 font-[Urbanist] text-[15px] font-bold text-white transition-colors hover:bg-[#1ebe57]"
+                >
+                  <WhatsAppIcon className="h-5 w-5" />
+                  Send this estimate on WhatsApp
+                </a>
+              </div>
             </Results>
           )}
         </div>
