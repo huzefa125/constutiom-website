@@ -1,5 +1,3 @@
-import { JsonLd } from "@/components/ui/JsonLd";
-import { faqSchema } from "@/lib/seo";
 import { SectionHeading } from "./SectionHeading";
 
 export type FaqItem = { q: string; a: string };
@@ -23,10 +21,13 @@ export const SHARED_FAQS: FaqItem[] = [
   },
 ];
 
+/**
+ * Visible FAQ text only. No FAQPage schema: Google shows FAQ rich results only for government and health sites,
+ * so the markup earns nothing here.
+ */
 export function ServiceFaq({ items }: { items: FaqItem[] }) {
   return (
     <section className="w-full bg-[#f7f7f7] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
-      <JsonLd data={faqSchema(items)} />
       <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <SectionHeading eyebrow="FAQ">
