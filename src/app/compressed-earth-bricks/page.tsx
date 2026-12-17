@@ -11,15 +11,18 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { articleSchema, breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
 const PATH = "/compressed-earth-bricks";
+/** Change only when the page content changes. */
+const UPDATED = "2026-12-17";
 const IMAGE = "/images/service-photos/general-contracts-procurement-1.webp";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Compressed Earth Bricks in Nigeria: CEB Homes",
+  title: "Compressed Earth Bricks in Nigeria: Strength, Cost & Uses",
   description:
-    "Compressed Earth Bricks (CEB) in Nigeria: how interlocking earth bricks are made, why they save 30–40% of walling cost, and where we have built with them.",
+    "Are interlocking earth bricks good or bad? Strength, cost saving and limits of Compressed Earth Bricks in Nigeria, and where we have built with them.",
   path: PATH,
   image: IMAGE,
-  article: { published: "2026-11-07", modified: "2026-11-08" },
+  article: { published: "2026-11-07", modified: UPDATED },
+  absoluteTitle: true,
 });
 
 const BENEFITS = [
@@ -69,12 +72,12 @@ export default function CompressedEarthBricksPage() {
             { name: "Compressed Earth Bricks", path: PATH },
           ]),
           articleSchema({
-            headline: "Compressed Earth Bricks in Nigeria: CEB Homes",
+            headline: "Compressed Earth Bricks in Nigeria: Strength, Cost & Uses",
             description: "How Compressed Earth Bricks are made, why they save 30-40% of walling cost, and where Ipile has built with them.",
             path: PATH,
             image: IMAGE,
             datePublished: "2026-11-07",
-            dateModified: "2026-11-08",
+            dateModified: UPDATED,
           }),
         ]}
       />
@@ -104,7 +107,7 @@ export default function CompressedEarthBricksPage() {
           </p>
           <p className="mt-5 font-[Urbanist] text-sm font-semibold text-black/60">
             Published <time dateTime="2026-11-07">7 November 2026</time> · Last updated{" "}
-            <time dateTime="2026-11-08">8 November 2026</time>
+            <time dateTime={UPDATED}>17 December 2026</time>
           </p>
           <ul className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-8">
             {BENEFITS.map((benefit) => (
@@ -116,6 +119,75 @@ export default function CompressedEarthBricksPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section id="good-or-bad" className="w-full scroll-mt-28 px-5 pb-20 sm:px-8 sm:pb-28 lg:px-12 lg:pb-36">
+        <div className="mx-auto w-full max-w-[1300px]">
+          <SectionHeading eyebrow="An honest answer">
+            Are interlocking earth bricks <span className="text-[#800020]">good or bad?</span>
+          </SectionHeading>
+          <p className="mt-6 max-w-[760px] font-[Urbanist] text-[20px] font-medium leading-[1.4] text-black/80 sm:text-[24px]">
+            Good, when the soil is right and the work is controlled. Stabilised earth blocks reach about 1.6 to 3.1 N/mm²
+            depending on the cement dose, either side of the 2.5 N/mm² the Nigerian standard sets for non-load-bearing
+            sandcrete. They are a poor choice where suitable soil, curing or supervision is missing.
+          </p>
+          <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
+            <div>
+              <h3 className="font-heading text-[22px] font-bold uppercase leading-none text-black">Where they work well</h3>
+              <ul className="mt-5 flex flex-col gap-4 font-[Urbanist] text-[17px] font-medium leading-[155%] text-black/75">
+                <li>
+                  <strong className="text-black">Cost.</strong> Walls need little or no bedding mortar and less plaster. Independent
+                  Nigerian studies put the wall saving at about 4–12%. Our own figure is 30–40% of walling cost, which no
+                  independent study has yet confirmed.
+                </li>
+                <li>
+                  <strong className="text-black">Single-storey homes and estates.</strong> We have built Navy barracks, a school
+                  campus and homes with them.
+                </li>
+                <li>
+                  <strong className="text-black">Lower carbon.</strong> Pressed, not fired: one study found about 75–78% less CO₂
+                  per kilogram than fired clay brick.
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-heading text-[22px] font-bold uppercase leading-none text-black">Limits, and when not to use them</h3>
+              <ul className="mt-5 flex flex-col gap-4 font-[Urbanist] text-[17px] font-medium leading-[155%] text-black/75">
+                <li>
+                  <strong className="text-black">Soil.</strong> They need suitable laterite near the site. Test it first: see{" "}
+                  <Link href="/material-intelligence/soil-suitability" className="text-[#800020] underline underline-offset-4">
+                    soil for earth blocks
+                  </Link>
+                  .
+                </li>
+                <li>
+                  <strong className="text-black">Water.</strong> Wet strength is lower than dry, so walls need protection from
+                  rain and rising damp.
+                </li>
+                <li>
+                  <strong className="text-black">Tall or wide buildings.</strong> Researchers warn that very wide spans and tall
+                  buildings are hard to build, and one shaking-table test found a plain dry-stacked house failed earlier than
+                  conventional masonry.
+                </li>
+                <li>
+                  <strong className="text-black">Quality control.</strong> Strength depends on the cement dose and curing. Ask for
+                  test results:{" "}
+                  <Link href="/material-intelligence/block-strength-testing" className="text-[#800020] underline underline-offset-4">
+                    how block strength is tested
+                  </Link>
+                  .
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p className="mt-8 font-[Urbanist] text-sm font-semibold text-black/60">
+            Sources for every figure are in our comparison of{" "}
+            <Link href="/guides/compressed-earth-bricks-vs-sandcrete-vs-burnt-bricks" className="text-[#800020] underline underline-offset-4">
+              earth bricks, sandcrete and burnt bricks
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
