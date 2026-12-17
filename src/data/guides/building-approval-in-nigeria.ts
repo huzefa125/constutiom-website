@@ -9,9 +9,9 @@ export const APPROVAL_GUIDE: GuideItem = {
   slug: "building-approval-in-nigeria",
   short: "Building Approval in Nigeria",
   title: "Building Approval in Nigeria: Process, Documents, Cost and Timelines (2026)",
-  seoTitle: "Building Approval in Nigeria 2026: Documents, Fees & Timeline",
+  seoTitle: "Building Plan Approval in Nigeria: Steps, Cost & Time 2026",
   seoDescription:
-    "Who issues building permits in Abuja, Lagos, Ogun and Cross River, the documents you need, how fees are set and real timelines. Lagos went online in April 2026.",
+    "Who approves building plans in Abuja, Lagos, Ogun and Cross River, the documents you need, how fees are set and how long it takes. Sourced, 2026.",
   heroLines: ["BUILDING APPROVAL", "IN NIGERIA"],
   heroText:
     "Who issues a building permit in Abuja, Lagos, Ogun and Cross River, the documents you need, how fees are worked out, how long it really takes, and what happens if you build without one.",
@@ -21,6 +21,10 @@ export const APPROVAL_GUIDE: GuideItem = {
   updated: "2026-11-29",
   cta: "project",
   blocks: [
+    {
+      type: "p",
+      text: "**To build legally in Nigeria you need an approved building plan from your state’s planning authority**: Development Control (AMMC) in Abuja, LASPPPA in Lagos, OGPDPA in Ogun. You apply with your title document, survey plan and drawings stamped by registered professionals, pay fees assessed for your building, and wait from a few weeks to three months.",
+    },
     {
       type: "p",
       text: "Much of the trouble we see on Nigerian building sites starts before the first block is laid. Someone buys land, pays a draughtsman for a plan, and starts the foundation while the approval is “in process”. Months later a red X appears on the wall, or the site is sealed. This guide explains what building approval is, who issues it in the states where we work, what it costs to get and what it costs to skip.",
@@ -36,6 +40,13 @@ export const APPROVAL_GUIDE: GuideItem = {
         ["Cross River", "Ministry of Lands, through the Urban Development Authority", "No published timeline we could verify."],
       ],
       foot: "Sources and dates for each line are in the sections below. Confirm current rules with the agency before you apply.",
+    },
+    {
+      type: "cta",
+      title: "Need drawings for your approval?",
+      text: "An approval needs architectural and structural drawings stamped by registered professionals. Our [structural design service](/services/structural-design) prepares structural drawings under a COREN-registered engineer. Tell us where your land is and what you want to build.",
+      offer: "project",
+      context: "Building plan approval in Nigeria",
     },
     {
       type: "note",
