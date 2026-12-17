@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { TimedPopupForm } from "@/components/ui/TimedPopupForm";
 import { MobileActionBar } from "@/components/ui/MobileActionBar";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { LeadTracking } from "@/components/ui/LeadTracking";
 import { DEFAULT_OG_IMAGE, ORGANIZATION_SCHEMA, SITE_URL, WEBSITE_SCHEMA } from "@/lib/seo";
 
 const phudu = Phudu({
@@ -90,6 +91,7 @@ export default function RootLayout({
         <Footer />
         <TimedPopupForm />
         <MobileActionBar />
+        <LeadTracking />
       </body>
     </html>
   );

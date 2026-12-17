@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { trackEvent } from "@/lib/track";
 import { X, Phone, CheckCircle2 } from "lucide-react";
 import { COMPANY_DATA } from "@/data/company";
 import { WhatsAppIcon } from "./WhatsAppIcon";
@@ -118,6 +119,7 @@ export function TimedPopupForm() {
         body: JSON.stringify({ ...formData, source: "Free consultation popup" }),
       });
       if (!res.ok) throw new Error();
+      trackEvent("quote_form_submit", { form: "popup", project_type: formData.projectType });
       setIsSubmitted(true);
       sessionStorage.setItem("ipile_popup_dismissed", "true");
     } catch {
