@@ -67,7 +67,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     link: "/services/construction",
     seoTitle: "Building Contractor & Construction in Nigeria",
     seoDescription:
-      "Building contractor in Nigeria for homes, estates, schools and civil works, from 100 Navy housing units at Kuje, Abuja. Request a quotation or bill of quantities.",
+      "Building contractor in Nigeria for homes, estates, schools and civil works, including 100 Navy housing units at Kuje, Abuja. Request a quotation.",
     related: ["structural-design", "building-maintenance"],
     projects: ["navy-barracks-kuje", "navy-barracks-atimbo"],
     guides: ["cost-of-building-a-house-in-nigeria", "build-a-house-under-20-million-naira-nigeria", "how-to-choose-a-building-contractor-in-nigeria"],

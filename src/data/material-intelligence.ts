@@ -62,7 +62,7 @@ export const STRENGTH_ARTICLE: GuideItem = {
   title: "How to Test the Strength of Building Blocks in Nigeria",
   seoTitle: "How to Test Block Strength: Sandcrete & Earth Blocks (Nigeria)",
   seoDescription:
-    "A sandcrete block should reach 2.5 N/mm², yet many tested market blocks fall short. How strength is measured, what earth blocks reach, and what to ask a yard.",
+    "A sandcrete block should reach 2.5 N/mm², yet many market blocks fall short. How strength is measured, what earth blocks reach, and what to ask a yard.",
   heroLines: ["HOW TO TEST", "BLOCK STRENGTH"],
   heroText:
     "The strength a block should have, how to prove it, the quick checks that weed out bad blocks at the yard, and what happened when Nigerian researchers crushed blocks bought off the market.",
@@ -260,7 +260,7 @@ export const SOIL_ARTICLE: GuideItem = {
   title: "Soil Suitability for Compressed Earth Blocks: How to Test Your Soil",
   seoTitle: "Soil for Compressed Earth Blocks: Clay Content & Simple Tests",
   seoDescription:
-    "Good earth-block soil has 15–35% clay and no topsoil; laterite is the usual pick. Simple field tests, the jar test, cement dose and why trial blocks decide it.",
+    "Good earth-block soil has 15–35% clay and no topsoil; laterite is the usual pick. Field tests, the jar test, cement dose and why trial blocks decide it.",
   heroLines: ["SOIL FOR", "EARTH BLOCKS"],
   heroText:
     "How to tell whether the ground on your plot can become your walls: what good soil looks like, the tests you can run with a bottle and your hands, when to call a laboratory, and why trial blocks have the final say.",

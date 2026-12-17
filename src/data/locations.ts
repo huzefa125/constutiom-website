@@ -64,7 +64,7 @@ export const LOCATIONS_DATA: LocationItem[] = [
     region: "Cross River State",
     seoTitle: "Construction Company in Cross River State",
     seoDescription:
-      "Construction company in Cross River State. We built the Nigerian Navy barracks at Atimbo, Calabar, and the Navy school at Akpabuyo in Compressed Earth Brick.",
+      "Construction company in Cross River State. We built the Navy barracks at Atimbo, Calabar, and the Navy school at Akpabuyo in Compressed Earth Brick.",
     heroLines: ["Construction Company", "in Cross River"],
     heroText:
       "Barracks, housing and a school campus in Cross River State, built with Compressed Earth Brick for a wet coastal climate.",
@@ -100,7 +100,7 @@ export const LOCATIONS_DATA: LocationItem[] = [
     region: "Ogun State",
     seoTitle: "Home Builders at Redemption Camp, Ogun State",
     seoDescription:
-      "Home builders at Redemption Camp, Lagos-Ibadan Expressway, Ogun State. Luxury, deluxe, standard and basic homes in Compressed Earth Brick, with a site office.",
+      "Home builders at Redemption Camp, Lagos-Ibadan Expressway, Ogun State. Luxury to basic homes in Compressed Earth Brick, with a site office.",
     heroLines: ["Home Builders", "in Ogun State"],
     heroText:
       "Our site office is at Redemption Camp on the Lagos-Ibadan Expressway, where we design and build homes for different budgets.",

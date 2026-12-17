@@ -11,7 +11,7 @@ export const CONTRACTOR_GUIDE: GuideItem = {
   title: "How to Choose a Building Contractor in Nigeria, and Keep the Project on Track (2026)",
   seoTitle: "How to Choose a Building Contractor in Nigeria (2026 Guide)",
   seoDescription:
-    "Check a building contractor’s COREN or CORBON registration online, compare quotes like for like, pay by stage rather than upfront, and supervise from abroad.",
+    "Check a building contractor’s COREN or CORBON registration online, compare quotes like for like, pay by stage, not upfront, and supervise from abroad.",
   heroLines: ["HOW TO CHOOSE A", "BUILDING CONTRACTOR"],
   heroText:
     "Direct labour, a foreman or a registered contractor: how to choose, how to check registration, how to compare quotes and pay, and how to supervise the job, even from abroad.",

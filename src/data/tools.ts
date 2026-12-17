@@ -30,7 +30,7 @@ export const TOOLS_DATA: ToolItem[] = [
     short: "Block calculator",
     seoTitle: "Block Calculator: How Many Blocks Do I Need? (Nigeria)",
     seoDescription:
-      "Free block calculator for 6-inch and 9-inch sandcrete blocks. Enter your walls, doors and windows to get the number of blocks, with wastage and your own prices.",
+      "Free block calculator for 6-inch and 9-inch sandcrete blocks. Enter your walls, doors and windows to get the block count, with wastage and your own prices.",
     heroLines: ["BLOCK QUANTITY", "CALCULATOR"],
     heroText:
       "Work out how many 6-inch and 9-inch blocks your walls need, with doors, windows and wastage taken off, and cost them at the prices your block yard quotes.",
@@ -85,7 +85,7 @@ export const TOOLS_DATA: ToolItem[] = [
     short: "Concrete estimator",
     seoTitle: "Concrete Calculator: Cement, Sand & Granite for Any Mix",
     seoDescription:
-      "Estimate bags of cement, sand and granite for a slab, footing or beam at 1:2:4, 1:1.5:3, 1:3:6 or your own mix. Free, with the formula and assumptions shown.",
+      "Estimate bags of cement, sand and granite for a slab, footing or beam at 1:2:4, 1:1.5:3, 1:3:6 or your own mix. Free, with the formula shown.",
     heroLines: ["CONCRETE MATERIAL", "ESTIMATOR"],
     heroText:
       "Bags of cement, cubic metres of sand and granite for a slab, footing or beam, at the mix ratio on your drawings.",
@@ -134,7 +134,7 @@ export const TOOLS_DATA: ToolItem[] = [
     short: "Roof area calculator",
     seoTitle: "Roof Area Calculator: Pitch, Overhang & Roofing Sheets",
     seoDescription:
-      "Calculate the sloped roof area from your building size, overhang and pitch, then the number of roofing sheets at your supplier's cover. Free, with the method shown.",
+      "Calculate the sloped roof area from your building size, overhang and pitch, then the roofing sheets you need at your supplier's cover. Free.",
     heroLines: ["ROOF AREA", "CALCULATOR"],
     heroText:
       "The sloped area of a gable or hipped roof from the building footprint, overhang and pitch, with an optional sheet count at your supplier's cover.",
